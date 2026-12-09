@@ -1,0 +1,83 @@
+{
+  "application_url": "https://python-research-lab-qvspnzyesq-uw.a.run.app",
+  "generation": [
+    {
+      "provider": "cloudflare",
+      "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "nonempty_response": true,
+      "usage": {
+        "agent": "research",
+        "provider": "cloudflare",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "ms": 277.32,
+        "input_tokens": 86,
+        "output_tokens": 6,
+        "estimated_usd": 0.0,
+        "account_tier": "free",
+        "usage_available": true,
+        "succeeded": true,
+        "cost_basis": "operator-confirmed free plan, no paid fallback"
+      }
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "nonempty_response": true,
+      "usage": {
+        "agent": "research",
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "ms": 957.44,
+        "input_tokens": 24,
+        "output_tokens": 2,
+        "estimated_usd": 0.0,
+        "account_tier": "free",
+        "usage_available": true,
+        "succeeded": true,
+        "cost_basis": "operator-confirmed free plan, no paid fallback"
+      }
+    }
+  ],
+  "shared_mcp": [
+    {
+      "agent": "research",
+      "trace": [
+        {
+          "kind": "mcp_tool_call",
+          "agent": "research",
+          "server": "python-live-search",
+          "tool": "search_current_python",
+          "query": "Summarize the latest Python release using official sources.",
+          "request_id": "7193ea25-5a4a-4c55-878b-0d939c27c1e8"
+        },
+        {
+          "kind": "mcp_tool_result",
+          "agent": "research",
+          "count": 4,
+          "request_id": "7193ea25-5a4a-4c55-878b-0d939c27c1e8"
+        }
+      ]
+    },
+    {
+      "agent": "summary",
+      "trace": [
+        {
+          "kind": "mcp_tool_call",
+          "agent": "summary",
+          "server": "python-live-search",
+          "tool": "search_current_python",
+          "query": "Verify official Python documentation and release notes for: Summarize the latest Python release using official sources.",
+          "request_id": "7193ea25-5a4a-4c55-878b-0d939c27c1e8"
+        },
+        {
+          "kind": "mcp_tool_result",
+          "agent": "summary",
+          "count": 4,
+          "request_id": "7193ea25-5a4a-4c55-878b-0d939c27c1e8"
+        }
+      ]
+    }
+  ],
+  "local_embedding_dimensions": 384,
+  "chat_status": "ok"
+}

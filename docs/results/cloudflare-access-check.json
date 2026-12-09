@@ -1,0 +1,14 @@
+{
+  "provider": "cloudflare",
+  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+  "checked_at_utc": "2026-10-27T01:46:48.592771+00:00",
+  "test": "short non-streaming generation",
+  "live_verified": true,
+  "http_status": 200,
+  "nonempty_response": true,
+  "usage": {
+    "prompt_tokens": 40,
+    "completion_tokens": 3,
+    "total_tokens": 43
+  }
+}

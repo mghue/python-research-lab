@@ -1,0 +1,16 @@
+{
+  "python_tests": 37,
+  "sse_split_boundaries_tested": 94,
+  "citation_ui_test_cases": 5,
+  "public_provider_and_mcp_check": true,
+  "real_cold_start_verified": true,
+  "warm_requests": 5,
+  "worker_failure_recovery": true,
+  "browser_stop_and_resubmit": true,
+  "process_log_words": 284,
+  "quality_evaluation_complete": true,
+  "quality_evaluation_answers": 36,
+  "quality_metrics_per_answer": 4,
+  "generation_implementation_sha256": "43ba8cad3b681d3c9a445bfb72623899b86ff2af36cd3f2b3c35f406f893a5a4",
+  "final_revision": "python-research-lab-00003-8xj"
+}

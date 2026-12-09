@@ -1,0 +1,388 @@
+[
+  {
+    "mode": "routed",
+    "id": "q01",
+    "resolved": [
+      "tutorial__errors.rst:0008",
+      "tutorial__errors.rst:0014",
+      "tutorial__errors.rst:0025"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q02",
+    "resolved": [
+      "library__asyncio-task.rst:0016",
+      "library__asyncio-task.rst:0017",
+      "library__asyncio-task.rst:0020"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q03",
+    "resolved": [
+      "library__sqlite3.rst:0086",
+      "library__sqlite3.rst:0115"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q04",
+    "resolved": [
+      "library__csv.rst:0004",
+      "library__csv.rst:0034",
+      "library__csv.rst:0035",
+      "library__csv.rst:0037"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q05",
+    "resolved": [
+      "library__functools.rst:0010",
+      "library__functools.rst:0013"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q06",
+    "resolved": [
+      "library__venv.rst:0002",
+      "library__venv.rst:0004",
+      "library__venv.rst:0013"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q07",
+    "resolved": [
+      "library__dataclasses.rst:0050"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q08",
+    "resolved": [
+      "library__contextlib.rst:0007",
+      "library__contextlib.rst:0029",
+      "library__contextlib.rst:0048"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q09",
+    "resolved": [
+      "library__json.rst:0018",
+      "tutorial__inputoutput.rst:0028"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q10",
+    "resolved": [
+      "library__multiprocessing.rst:0022",
+      "library__multiprocessing.rst:0139",
+      "library__threading.rst:0002"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q11",
+    "resolved": [
+      "library__sqlite3.rst:0086",
+      "library__sqlite3.rst:0115"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "routed",
+    "id": "q12",
+    "resolved": [
+      "tutorial__classes.rst:0059",
+      "tutorial__classes.rst:0060"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q01",
+    "resolved": [
+      "tutorial__errors.rst:0008",
+      "tutorial__errors.rst:0023",
+      "tutorial__errors.rst:0025"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q02",
+    "resolved": [
+      "library__asyncio-task.rst:0016",
+      "library__asyncio-task.rst:0017"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q03",
+    "resolved": [
+      "library__sqlite3.rst:0086",
+      "library__sqlite3.rst:0115"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q04",
+    "resolved": [
+      "library__csv.rst:0004",
+      "library__csv.rst:0034"
+    ],
+    "unresolved": [
+      "library__csv.rst:001"
+    ],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q05",
+    "resolved": [
+      "library__functools.rst:0001",
+      "library__functools.rst:0013",
+      "library__functools.rst:0015"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q06",
+    "resolved": [
+      "library__venv.rst:0001",
+      "library__venv.rst:0002",
+      "library__venv.rst:0004",
+      "library__venv.rst:0013"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q07",
+    "resolved": [
+      "library__dataclasses.rst:0050"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q08",
+    "resolved": [
+      "library__contextlib.rst:0000",
+      "library__contextlib.rst:0007",
+      "library__contextlib.rst:0048",
+      "library__contextlib.rst:0052"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q09",
+    "resolved": [
+      "library__json.rst:0004",
+      "library__json.rst:0018",
+      "tutorial__inputoutput.rst:0028"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q10",
+    "resolved": [
+      "library__multiprocessing.rst:0139",
+      "library__threading.rst:0002",
+      "tutorial__stdlib2.rst:0010"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q11",
+    "resolved": [
+      "library__sqlite3.rst:0086",
+      "library__sqlite3.rst:0137"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "cloudflare",
+    "id": "q12",
+    "resolved": [
+      "tutorial__classes.rst:0060",
+      "tutorial__classes.rst:0061"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q01",
+    "resolved": [
+      "tutorial__errors.rst:0008",
+      "tutorial__errors.rst:0014",
+      "tutorial__errors.rst:0023",
+      "tutorial__errors.rst:0025"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q02",
+    "resolved": [
+      "library__asyncio-task.rst:0016",
+      "library__asyncio-task.rst:0017"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q03",
+    "resolved": [
+      "library__sqlite3.rst:0086",
+      "library__sqlite3.rst:0115",
+      "library__sqlite3.rst:0133"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q04",
+    "resolved": [
+      "library__csv.rst:0004",
+      "library__csv.rst:0034",
+      "library__csv.rst:0035",
+      "library__csv.rst:0037"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q05",
+    "resolved": [
+      "library__functools.rst:0010",
+      "library__functools.rst:0013",
+      "library__functools.rst:0015"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q06",
+    "resolved": [
+      "library__venv.rst:0002",
+      "library__venv.rst:0004",
+      "library__venv.rst:0013"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q07",
+    "resolved": [
+      "library__dataclasses.rst:0023",
+      "library__dataclasses.rst:0050"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q08",
+    "resolved": [
+      "library__contextlib.rst:0007",
+      "library__contextlib.rst:0048",
+      "library__contextlib.rst:0052"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q09",
+    "resolved": [
+      "library__json.rst:0004",
+      "library__json.rst:0018",
+      "tutorial__inputoutput.rst:0027",
+      "tutorial__inputoutput.rst:0028"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q10",
+    "resolved": [
+      "library__concurrent.futures.rst:0011",
+      "library__multiprocessing.rst:0139",
+      "library__threading.rst:0002"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q11",
+    "resolved": [
+      "library__sqlite3.rst:0115"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  },
+  {
+    "mode": "nvidia",
+    "id": "q12",
+    "resolved": [
+      "tutorial__classes.rst:0059",
+      "tutorial__classes.rst:0060",
+      "tutorial__classes.rst:0061"
+    ],
+    "unresolved": [],
+    "any_exact_retrieved_id": true
+  }
+]

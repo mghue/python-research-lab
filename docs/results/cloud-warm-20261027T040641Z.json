@@ -1,0 +1,732 @@
+{
+  "url": "https://python-research-lab-qvspnzyesq-uw.a.run.app",
+  "query": "How does asyncio.TaskGroup handle a failing task?",
+  "phase_label_source": "operator supplied; verify cold-start conditions in Cloud Run logs",
+  "rows": [
+    {
+      "phase": "warm",
+      "client_started_at_utc": "2026-10-27T04:06:15.532652+00:00",
+      "client_finished_at_utc": "2026-10-27T04:06:19.458476+00:00",
+      "client_ttft_ms": 2498.00254200818,
+      "client_total_ms": 3925.7366249803454,
+      "server_metrics": {
+        "retrieval_ms": 200.75417900000048,
+        "mcp_ms": 0.0,
+        "llm_ms": 3554.162651000006,
+        "calls": [
+          {
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 1921.63,
+            "input_tokens": 2190,
+            "output_tokens": 606,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          },
+          {
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "ms": 1632.53,
+            "input_tokens": 1542,
+            "output_tokens": 134,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          }
+        ],
+        "ttft_ms": 2360.02,
+        "quota_wait_ms": 0.0,
+        "total_ms": 3780.86,
+        "estimated_generation_usd": 0.0,
+        "generation_cost_complete": true
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "d28f3b3e-dcea-4c71-b377-a1cdcdcd2c0d"
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__asyncio-task.rst:0016",
+            "library__asyncio-task.rst:0022",
+            "library__asyncio-task.rst:0021",
+            "library__asyncio-task.rst:0020",
+            "library__asyncio-task.rst:0015",
+            "library__asyncio-task.rst:0013"
+          ],
+          "k": 6,
+          "request_id": "d28f3b3e-dcea-4c71-b377-a1cdcdcd2c0d"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4109; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "d28f3b3e-dcea-4c71-b377-a1cdcdcd2c0d"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 1921.63,
+          "input_tokens": 2190,
+          "output_tokens": 606,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "d28f3b3e-dcea-4c71-b377-a1cdcdcd2c0d"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "d28f3b3e-dcea-4c71-b377-a1cdcdcd2c0d"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=5630",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "d28f3b3e-dcea-4c71-b377-a1cdcdcd2c0d"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 1632.53,
+          "input_tokens": 1542,
+          "output_tokens": 134,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "d28f3b3e-dcea-4c71-b377-a1cdcdcd2c0d"
+        }
+      ]
+    },
+    {
+      "phase": "warm",
+      "client_started_at_utc": "2026-10-27T04:06:19.458527+00:00",
+      "client_finished_at_utc": "2026-10-27T04:06:24.748996+00:00",
+      "client_ttft_ms": 3453.663374995813,
+      "client_total_ms": 5290.422582998872,
+      "server_metrics": {
+        "retrieval_ms": 78.86448800000068,
+        "mcp_ms": 0.0,
+        "llm_ms": 5130.715548000005,
+        "calls": [
+          {
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 3084.49,
+            "input_tokens": 2190,
+            "output_tokens": 852,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          },
+          {
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "ms": 2046.23,
+            "input_tokens": 1707,
+            "output_tokens": 181,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          }
+        ],
+        "ttft_ms": 3394.32,
+        "quota_wait_ms": 0.0,
+        "total_ms": 5237.07,
+        "estimated_generation_usd": 0.0,
+        "generation_cost_complete": true
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "91a271a9-5dcf-45fe-bb72-ee98d6f8b0cb"
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__asyncio-task.rst:0016",
+            "library__asyncio-task.rst:0022",
+            "library__asyncio-task.rst:0021",
+            "library__asyncio-task.rst:0020",
+            "library__asyncio-task.rst:0015",
+            "library__asyncio-task.rst:0013"
+          ],
+          "k": 6,
+          "request_id": "91a271a9-5dcf-45fe-bb72-ee98d6f8b0cb"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4109; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "91a271a9-5dcf-45fe-bb72-ee98d6f8b0cb"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 3084.49,
+          "input_tokens": 2190,
+          "output_tokens": 852,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "91a271a9-5dcf-45fe-bb72-ee98d6f8b0cb"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "91a271a9-5dcf-45fe-bb72-ee98d6f8b0cb"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=6351",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "91a271a9-5dcf-45fe-bb72-ee98d6f8b0cb"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 2046.23,
+          "input_tokens": 1707,
+          "output_tokens": 181,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "91a271a9-5dcf-45fe-bb72-ee98d6f8b0cb"
+        }
+      ]
+    },
+    {
+      "phase": "warm",
+      "client_started_at_utc": "2026-10-27T04:06:24.749025+00:00",
+      "client_finished_at_utc": "2026-10-27T04:06:32.889102+00:00",
+      "client_ttft_ms": 7036.422791017685,
+      "client_total_ms": 8139.997207967099,
+      "server_metrics": {
+        "retrieval_ms": 82.061779,
+        "mcp_ms": 0.0,
+        "llm_ms": 7973.441374999993,
+        "calls": [
+          {
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 3685.61,
+            "input_tokens": 2190,
+            "output_tokens": 1626,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          },
+          {
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "ms": 4287.83,
+            "input_tokens": 2143,
+            "output_tokens": 115,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          }
+        ],
+        "ttft_ms": 6978.58,
+        "quota_wait_ms": 0.0,
+        "total_ms": 8085.87,
+        "estimated_generation_usd": 0.0,
+        "generation_cost_complete": true
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "92e19cf9-3824-4182-af26-f507212fb9d0"
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__asyncio-task.rst:0016",
+            "library__asyncio-task.rst:0022",
+            "library__asyncio-task.rst:0021",
+            "library__asyncio-task.rst:0020",
+            "library__asyncio-task.rst:0015",
+            "library__asyncio-task.rst:0013"
+          ],
+          "k": 6,
+          "request_id": "92e19cf9-3824-4182-af26-f507212fb9d0"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4109; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "92e19cf9-3824-4182-af26-f507212fb9d0"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 3685.61,
+          "input_tokens": 2190,
+          "output_tokens": 1626,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "92e19cf9-3824-4182-af26-f507212fb9d0"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "92e19cf9-3824-4182-af26-f507212fb9d0"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=8044",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "92e19cf9-3824-4182-af26-f507212fb9d0"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 4287.83,
+          "input_tokens": 2143,
+          "output_tokens": 115,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "92e19cf9-3824-4182-af26-f507212fb9d0"
+        }
+      ]
+    },
+    {
+      "phase": "warm",
+      "client_started_at_utc": "2026-10-27T04:06:32.889134+00:00",
+      "client_finished_at_utc": "2026-10-27T04:06:37.813167+00:00",
+      "client_ttft_ms": 2670.8952090120874,
+      "client_total_ms": 4924.000291968696,
+      "server_metrics": {
+        "retrieval_ms": 51.12179799999694,
+        "mcp_ms": 0.0,
+        "llm_ms": 4775.836498999994,
+        "calls": [
+          {
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 2291.31,
+            "input_tokens": 2190,
+            "output_tokens": 952,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          },
+          {
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "ms": 2484.52,
+            "input_tokens": 1765,
+            "output_tokens": 287,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          }
+        ],
+        "ttft_ms": 2586.78,
+        "quota_wait_ms": 0.0,
+        "total_ms": 4852.74,
+        "estimated_generation_usd": 0.0,
+        "generation_cost_complete": true
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "feb438bd-5f0b-40fe-bda3-cc2d2bb3204b"
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__asyncio-task.rst:0016",
+            "library__asyncio-task.rst:0022",
+            "library__asyncio-task.rst:0021",
+            "library__asyncio-task.rst:0020",
+            "library__asyncio-task.rst:0015",
+            "library__asyncio-task.rst:0013"
+          ],
+          "k": 6,
+          "request_id": "feb438bd-5f0b-40fe-bda3-cc2d2bb3204b"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4109; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "feb438bd-5f0b-40fe-bda3-cc2d2bb3204b"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 2291.31,
+          "input_tokens": 2190,
+          "output_tokens": 952,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "feb438bd-5f0b-40fe-bda3-cc2d2bb3204b"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "feb438bd-5f0b-40fe-bda3-cc2d2bb3204b"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=6520",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "feb438bd-5f0b-40fe-bda3-cc2d2bb3204b"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 2484.52,
+          "input_tokens": 1765,
+          "output_tokens": 287,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "feb438bd-5f0b-40fe-bda3-cc2d2bb3204b"
+        }
+      ]
+    },
+    {
+      "phase": "warm",
+      "client_started_at_utc": "2026-10-27T04:06:37.813202+00:00",
+      "client_finished_at_utc": "2026-10-27T04:06:41.320009+00:00",
+      "client_ttft_ms": 2254.116750031244,
+      "client_total_ms": 3506.754833040759,
+      "server_metrics": {
+        "retrieval_ms": 113.55539999999564,
+        "mcp_ms": 0.0,
+        "llm_ms": 3302.4616060000085,
+        "calls": [
+          {
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 1833.64,
+            "input_tokens": 2190,
+            "output_tokens": 622,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          },
+          {
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "ms": 1468.83,
+            "input_tokens": 1573,
+            "output_tokens": 147,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          }
+        ],
+        "ttft_ms": 2197.13,
+        "quota_wait_ms": 0.0,
+        "total_ms": 3443.32,
+        "estimated_generation_usd": 0.0,
+        "generation_cost_complete": true
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "d8156ca1-0860-43df-a03f-092fc8f77e85"
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__asyncio-task.rst:0016",
+            "library__asyncio-task.rst:0022",
+            "library__asyncio-task.rst:0021",
+            "library__asyncio-task.rst:0020",
+            "library__asyncio-task.rst:0015",
+            "library__asyncio-task.rst:0013"
+          ],
+          "k": 6,
+          "request_id": "d8156ca1-0860-43df-a03f-092fc8f77e85"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4109; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "d8156ca1-0860-43df-a03f-092fc8f77e85"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 1833.64,
+          "input_tokens": 2190,
+          "output_tokens": 622,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "d8156ca1-0860-43df-a03f-092fc8f77e85"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "d8156ca1-0860-43df-a03f-092fc8f77e85"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=5817",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "d8156ca1-0860-43df-a03f-092fc8f77e85"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 1468.83,
+          "input_tokens": 1573,
+          "output_tokens": 147,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "d8156ca1-0860-43df-a03f-092fc8f77e85"
+        }
+      ]
+    }
+  ]
+}

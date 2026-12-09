@@ -1,0 +1,24 @@
+{
+  "means": {
+    "routed": {
+      "faithfulness": 0.9863782051282052,
+      "answer_relevance": 0.8355956663075158,
+      "context_precision": 0.8857870370149814,
+      "context_recall": 0.9375
+    },
+    "cloudflare": {
+      "faithfulness": 0.9708141321044547,
+      "answer_relevance": 0.8776430629998312,
+      "context_precision": 0.8658564814540379,
+      "context_recall": 0.9791666666666666
+    },
+    "nvidia": {
+      "faithfulness": 0.9633838383838383,
+      "answer_relevance": 0.8010211319017203,
+      "context_precision": 0.9047685184899574,
+      "context_recall": 0.9791666666666666
+    }
+  },
+  "answers": 36,
+  "judge_calls": 434
+}

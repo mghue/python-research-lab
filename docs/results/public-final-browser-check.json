@@ -1,0 +1,7 @@
+{
+  "url": "https://python-research-lab-qvspnzyesq-uw.a.run.app/",
+  "answer": "[library__asyncio-task.rst:0016] When the first task in a `TaskGroup` fails with an exception other than `asyncio.CancelledError`, the remaining tasks in the group are cancelled, and no further tasks may be added. If the `async with` body is still active at this point, the task directly containing the `async with` statement is also cancelled. The resulting `CancelledError` will interrupt an `await` but will not bubble out of the containing `async with` statement.",
+  "activity": "Complete",
+  "citationWarning": "",
+  "note": "Final UI revision; public source card and provider routing observed"
+}

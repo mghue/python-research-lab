@@ -1,0 +1,7 @@
+-r requirements.txt
+ragas==0.4.3
+datasets==5.1.0
+pytest==9.1.1
+# RAGAS imports VertexAI classes removed in community 0.4.2.
+langchain-community==0.4.1
+openai==3.3.0

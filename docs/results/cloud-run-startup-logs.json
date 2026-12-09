@@ -1,0 +1,38 @@
+[
+  {
+    "labels": {
+      "instanceId": "0010dd86074e545cb1f41fbc25eaa5f0e509d461453ce30be3b9a0c05e73e951919d524bf4305648ece6d84609453502226242785aef9c631e20dbed4817bf4924b74d2dc07963191e49ae6898a35cbd322cf1a8574634c7"
+    },
+    "resource": {
+      "labels": {
+        "revision_name": "python-research-lab-00002-4w2"
+      }
+    },
+    "textPayload": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.",
+    "timestamp": "2026-10-27T04:05:24.104053Z"
+  },
+  {
+    "labels": {
+      "instanceId": "0010dd860750a1b7ea21693d5d9a92e707b779e4e4fd436a14e86452ea61b84982aff54e4b18c974d95db978f34a52fd0d0eb995213151b36b0c3383710215a6efc2e994e715ead090ec4b219967c71fa3e1b8912ee5bc80"
+    },
+    "resource": {
+      "labels": {
+        "revision_name": "python-research-lab-00002-4w2"
+      }
+    },
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-10-27T03:15:10.671385Z"
+  },
+  {
+    "labels": {
+      "instanceId": "00e8a408bd9b3c4d6ae6a45881589e16a24564e48449ce9c59fbaa9b37263ee16b0aaa257e1ea8a1ebb890c722a00e304d3198984f6593e1b649937939d536dbbd48ae56f6f427b1e1ac8db6323dccacc521a198ebecf764da32e8"
+    },
+    "resource": {
+      "labels": {
+        "revision_name": "python-research-lab-00001-tcc"
+      }
+    },
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-10-27T02:37:39.995563Z"
+  }
+]

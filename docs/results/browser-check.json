@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:8090",
+  "stopObserved": true,
+  "requestAfterStopCompleted": true,
+  "answer": "Generator expressions use parentheses `()` and evaluate values on-the-fly without storing them in memory. They are designed for immediate use by an enclosing function and automatically raise :exc:`StopIteration` when terminated [tutorial__classes.rst:0061]. In contrast, list comprehensions use square brackets `[]` and evaluate all values at once, materializing the entire result into a list stored in memory [tutorial__datastructures.rst:0009].\n\n[library__ast.rst:0037] and [library__ast.rst:0044] show the AST representation: a generator expression parses as `GeneratorExp`, while a list comprehension parses as `ListComp`. This structural difference reflects that the generator yields items incrementally, whereas the list comprehension collects them immediately.\n\nA list comprehension example evaluates all squares at once:\n```python\nsquares = [x**2 for x in range(10)]  # all values evaluated and stored\n```\nA generator expression yields squares one at a time:\n```python\nsquares = (x**2 for x in range(10))  # values evaluated on-the-fly\n```"
+}

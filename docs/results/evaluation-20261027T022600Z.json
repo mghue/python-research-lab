@@ -1,0 +1,217 @@
+{
+  "timestamp_utc": "20261027T022600Z",
+  "fingerprint": {
+    "models": {
+      "cloudflare": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "nvidia": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "judge": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "embedding": "all-MiniLM-L6-v2"
+    },
+    "corpus_sha256": "cdd33fea707f86a302e2cbf5b6e19b41e7dd8cbedb5c785f4e940d4a6db73492",
+    "index_manifest_sha256": "9171ec86cb004056990bdc83b82d8455d9a82ada0d6b6d709c5b416c1163506a",
+    "question_sha256": "9a7cbb0a0cb4ecc357c929e4215017ea1ab6ad2a480a35ed747f070749e0bafb",
+    "modes": [
+      "routed",
+      "cloudflare",
+      "nvidia"
+    ],
+    "retrieval_k": 6
+  },
+  "models": {
+    "cloudflare": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+    "nvidia": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "judge": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "embedding": "all-MiniLM-L6-v2"
+  },
+  "corpus_sha256": "cdd33fea707f86a302e2cbf5b6e19b41e7dd8cbedb5c785f4e940d4a6db73492",
+  "index_manifest_sha256": "9171ec86cb004056990bdc83b82d8455d9a82ada0d6b6d709c5b416c1163506a",
+  "question_sha256": "9a7cbb0a0cb4ecc357c929e4215017ea1ab6ad2a480a35ed747f070749e0bafb",
+  "modes": [
+    "routed",
+    "cloudflare",
+    "nvidia"
+  ],
+  "retrieval_k": 6,
+  "versions": {
+    "ragas": "0.4.3",
+    "langgraph": "1.2.15",
+    "chromadb": "1.5.9"
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "How do try, except, else, and finally interact in Python?",
+      "reference": "Exceptions in a try suite are matched by except clauses. The else suite runs when the try suite raises no exception. A finally suite runs on leaving the statement, including exceptional exits.",
+      "reference_source": "tutorial__errors.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 0.9375,
+        "answer_relevance": 0.9540041095109041
+      },
+      "run": {
+        "status": "ok",
+        "answer": "Based on the provided evidence, here's a detailed explanation of how `try`, `except`, `else`, and `finally` interact in Python:\n\n**try**:\n\n* Used to enclose a block of code that might raise an exception.\n* Can be used with multiple `except` clauses to handle different types of exceptions.\n\n**except**:\n\n* Used to specify the type of exception to handle.\n* Can be used with a specific exception type (e.g., `OSError`) or a tuple of exception types (e.g., `(RuntimeError, TypeError, NameError)`).\n* If an exception occurs that doesn't match the exception named in the `except` clause, it is passed on to outer `try` statements.\n\n**else**:\n\n* An optional clause that is executed if the `try` clause does not raise an exception.\n* Used for code that must be executed if the `try` clause doesn't raise an exception.\n\n**finally**:\n\n* An optional clause that is executed regardless of whether an exception is raised or not.\n* Used to perform cleanup or other necessary actions before the `try` statement completes.\n* If a `finally` clause includes a `return` statement, the returned value will be the one from the `finally` clause's `return` statement, not the value from the `try` clause's `return` statement.\n\n**Interaction between try, except, else, and finally**:\n\n* The `try` statement can have multiple `except` clauses, but only one will be executed.\n* The `else` clause must follow all `except` clauses.\n* The `finally` clause will execute as the last task before the `try` statement completes, regardless of whether an exception is raised or not.\n* If an exception occurs in a function called (even indirectly) in the `try` clause, it will be caught by the `try` statement.\n\nHere's an example code snippet that demonstrates the interaction between `try`, `except`, `else`, and `finally`:\n```python\ntry:\n    # code that might raise an exception\n    f = open('myfile.txt')\n    s = f.readline()\n    i = int(s.strip())\nexcept OSError:\n    # handle OSError exception\n    print(\"OS error:\")\nexcept ValueError:\n    # handle ValueError exception\n    print(\"Could not convert data to an integer.\")\nelse:\n    # code to execute if no exception is raised\n    print(\"No exception raised.\")\nfinally:\n    # code to execute regardless of whether an exception is raised or not\n    f.close()\n```\nCited evidence:\n\n* [tutorial__errors.rst:0014]\n* [tutorial__errors.rst:0025]\n* [tutorial__errors.rst:0013]\n* [tutorial__errors.rst:0023]\n* [tutorial__controlflow.rst:0034]\n* [tutorial__errors.rst:0008]",
+        "metrics": {
+          "retrieval_ms": 116.85591598507017,
+          "mcp_ms": 0.0,
+          "llm_ms": 7297.921291028615,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 3173.76,
+              "input_tokens": 2476,
+              "output_tokens": 942,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 4124.16,
+              "input_tokens": 3542,
+              "output_tokens": 1192,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 3639.0,
+          "quota_wait_ms": 0.0,
+          "total_ms": 7429.85,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          "for arg in sys.argv[1:]:\n       try:\n           f = open(arg, 'r')\n       except OSError:\n           print('cannot open', arg)\n       else:\n           print(arg, 'has', len(f.readlines()), 'lines')\n           f.close()\n\nThe use of the :keyword:`!else` clause is better than adding additional code to\nthe :keyword:`try` clause because it avoids accidentally catching an exception\nthat wasn't raised by the code being protected by the :keyword:`!try` ...\n:keyword:`!except` statement.\n\nException handlers do not handle only exceptions that occur immediately in the\n*try clause*, but also those that occur inside functions that are called (even\nindirectly) in the *try clause*. For example::",
+          "* If the :keyword:`!try` statement reaches a :keyword:`break`,\n  :keyword:`continue` or :keyword:`return` statement, the\n  :keyword:`!finally` clause will execute just prior to the\n  :keyword:`!break`, :keyword:`!continue` or :keyword:`!return`\n  statement's execution.\n\n* If a :keyword:`!finally` clause includes a :keyword:`!return`\n  statement, the returned value will be the one from the\n  :keyword:`!finally` clause's :keyword:`!return` statement, not the\n  value from the :keyword:`!try` clause's :keyword:`!return`\n  statement.\n\nFor example::\n\n   >>> def bool_return():\n   ...     try:\n   ...         return True\n   ...     finally:\n   ...         return False\n   ...\n   >>> bool_return()\n   False\n\nA more complicated example::",
+          "The most common pattern for handling :exc:`Exception` is to print or log\nthe exception and then re-raise it (allowing a caller to handle the\nexception as well)::\n\n   import sys\n\n   try:\n       f = open('myfile.txt')\n       s = f.readline()\n       i = int(s.strip())\n   except OSError as err:\n       print(\"OS error:\", err)\n   except ValueError:\n       print(\"Could not convert data to an integer.\")\n   except Exception as err:\n       print(f\"Unexpected {err=}, {type(err)=}\")\n       raise\n\nThe :keyword:`try` ... :keyword:`except` statement has an optional *else\nclause*, which, when present, must follow all *except clauses*.  It is useful\nfor code that must be executed if the *try clause* does not raise an exception.\nFor example::",
+          ">>> try:\n   ...     raise KeyboardInterrupt\n   ... finally:\n   ...     print('Goodbye, world!')\n   ...\n   Goodbye, world!\n   Traceback (most recent call last):\n     File \"<stdin>\", line 2, in <module>\n       raise KeyboardInterrupt\n   KeyboardInterrupt\n\nIf a :keyword:`finally` clause is present, the :keyword:`!finally`\nclause will execute as the last task before the :keyword:`try`\nstatement completes. The :keyword:`!finally` clause runs whether or\nnot the :keyword:`!try` statement produces an exception. The following\npoints discuss more complex cases when an exception occurs:",
+          "def ask_ok(prompt, retries=4, reminder='Please try again!'):\n       while True:\n           reply = input(prompt)\n           if reply in {'y', 'ye', 'yes'}:\n               return True\n           if reply in {'n', 'no', 'nop', 'nope'}:\n               return False\n           retries = retries - 1\n           if retries < 0:\n               raise ValueError('invalid user response')\n           print(reminder)\n\nThis function can be called in several ways:\n\n* giving only the mandatory argument:\n  ``ask_ok('Do you really want to quit?')``\n* giving one of the optional arguments:\n  ``ask_ok('OK to overwrite the file?', 2)``\n* or even giving all arguments:\n  ``ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!')``",
+          "* If an exception occurs which does not match the exception named in the *except\n  clause*, it is passed on to outer :keyword:`try` statements; if no handler is\n  found, it is an *unhandled exception* and execution stops with an error message.\n\nA :keyword:`try` statement may have more than one *except clause*, to specify\nhandlers for different exceptions.  At most one handler will be executed.\nHandlers only handle exceptions that occur in the corresponding *try clause*,\nnot in other handlers of the same :keyword:`!try` statement.  An *except clause*\nmay name multiple exceptions as a parenthesized tuple, for example::\n\n   ... except (RuntimeError, TypeError, NameError):\n   ...     pass"
+        ],
+        "retrieved_ids": [
+          "tutorial__errors.rst:0014",
+          "tutorial__errors.rst:0025",
+          "tutorial__errors.rst:0013",
+          "tutorial__errors.rst:0023",
+          "tutorial__controlflow.rst:0034",
+          "tutorial__errors.rst:0008"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "tutorial__errors.rst:0014",
+            "tutorial__errors.rst:0025",
+            "tutorial__errors.rst:0013",
+            "tutorial__errors.rst:0023",
+            "tutorial__controlflow.rst:0034",
+            "tutorial__errors.rst:0008"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4446; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 3173.76,
+          "input_tokens": 2476,
+          "output_tokens": 942,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=synthesis, evidence_chars=6602; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 4124.16,
+          "input_tokens": 3542,
+          "output_tokens": 1192,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "scoring",
+      "phase": "first_in_process"
+    }
+  ],
+  "judge_calls": 10,
+  "complete": false,
+  "evaluation_scope": "full_fixed_set",
+  "latency_scope": "local engine; excludes app service initialization; not Cloud Run cold start",
+  "invocations": [
+    "2026-10-27T02:26:00.699458+00:00"
+  ]
+}

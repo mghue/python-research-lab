@@ -1,0 +1,1588 @@
+{
+  "timestamp_utc": "20261027T023004Z",
+  "fingerprint": {
+    "models": {
+      "cloudflare": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "nvidia": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "judge": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "embedding": "all-MiniLM-L6-v2"
+    },
+    "corpus_sha256": "cdd33fea707f86a302e2cbf5b6e19b41e7dd8cbedb5c785f4e940d4a6db73492",
+    "index_manifest_sha256": "9171ec86cb004056990bdc83b82d8455d9a82ada0d6b6d709c5b416c1163506a",
+    "question_sha256": "9a7cbb0a0cb4ecc357c929e4215017ea1ab6ad2a480a35ed747f070749e0bafb",
+    "modes": [
+      "routed",
+      "cloudflare",
+      "nvidia"
+    ],
+    "retrieval_k": 6,
+    "implementation_sha256": "bfe5ead6f4e9a24dfe42b7d173927f54f9e4da48f11f592d8a6091f4de5a20e4"
+  },
+  "models": {
+    "cloudflare": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+    "nvidia": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "judge": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "embedding": "all-MiniLM-L6-v2"
+  },
+  "corpus_sha256": "cdd33fea707f86a302e2cbf5b6e19b41e7dd8cbedb5c785f4e940d4a6db73492",
+  "index_manifest_sha256": "9171ec86cb004056990bdc83b82d8455d9a82ada0d6b6d709c5b416c1163506a",
+  "question_sha256": "9a7cbb0a0cb4ecc357c929e4215017ea1ab6ad2a480a35ed747f070749e0bafb",
+  "modes": [
+    "routed",
+    "cloudflare",
+    "nvidia"
+  ],
+  "retrieval_k": 6,
+  "implementation_sha256": "bfe5ead6f4e9a24dfe42b7d173927f54f9e4da48f11f592d8a6091f4de5a20e4",
+  "versions": {
+    "ragas": "0.4.3",
+    "langgraph": "1.2.15",
+    "chromadb": "1.5.9"
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "How do try, except, else, and finally interact in Python?",
+      "reference": "Exceptions in a try suite are matched by except clauses. The else suite runs when the try suite raises no exception. A finally suite runs on leaving the statement, including exceptional exits.",
+      "reference_source": "tutorial__errors.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.8182322133145812,
+        "context_precision": 0.9666666666473333,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "The `try`, `except`, `else`, and `finally` clauses in Python interact in a defined order. The `else` clause executes only if the `try` clause completes without raising an exception, and it must come after all `except` clauses [tutorial__errors.rst:0014]. The `finally` clause always executes last, before the `try` statement completes, regardless of whether an exception occurred or `else` ran [tutorial__errors.rst:0025]. If a `return` statement is used in `try`, `except`, or `finally`, the `finally` clause runs just before the return, and its `return` value takes precedence [tutorial__errors.rst:0025]. Multiple `except` clauses can handle different exception types, but at most one handler executes [tutorial__errors.rst:0013].\n\n[tutorial__errors.rst:0014] [tutorial__errors.rst:0025] [tutorial__errors.rst:0013]",
+        "metrics": {
+          "retrieval_ms": 94.34429201064631,
+          "mcp_ms": 0.0,
+          "llm_ms": 8355.748667032458,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 5825.85,
+              "input_tokens": 2476,
+              "output_tokens": 1570,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 2529.9,
+              "input_tokens": 2255,
+              "output_tokens": 226,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 6364.06,
+          "quota_wait_ms": 0.0,
+          "total_ms": 8462.75,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          "for arg in sys.argv[1:]:\n       try:\n           f = open(arg, 'r')\n       except OSError:\n           print('cannot open', arg)\n       else:\n           print(arg, 'has', len(f.readlines()), 'lines')\n           f.close()\n\nThe use of the :keyword:`!else` clause is better than adding additional code to\nthe :keyword:`try` clause because it avoids accidentally catching an exception\nthat wasn't raised by the code being protected by the :keyword:`!try` ...\n:keyword:`!except` statement.\n\nException handlers do not handle only exceptions that occur immediately in the\n*try clause*, but also those that occur inside functions that are called (even\nindirectly) in the *try clause*. For example::",
+          "* If the :keyword:`!try` statement reaches a :keyword:`break`,\n  :keyword:`continue` or :keyword:`return` statement, the\n  :keyword:`!finally` clause will execute just prior to the\n  :keyword:`!break`, :keyword:`!continue` or :keyword:`!return`\n  statement's execution.\n\n* If a :keyword:`!finally` clause includes a :keyword:`!return`\n  statement, the returned value will be the one from the\n  :keyword:`!finally` clause's :keyword:`!return` statement, not the\n  value from the :keyword:`!try` clause's :keyword:`!return`\n  statement.\n\nFor example::\n\n   >>> def bool_return():\n   ...     try:\n   ...         return True\n   ...     finally:\n   ...         return False\n   ...\n   >>> bool_return()\n   False\n\nA more complicated example::",
+          "The most common pattern for handling :exc:`Exception` is to print or log\nthe exception and then re-raise it (allowing a caller to handle the\nexception as well)::\n\n   import sys\n\n   try:\n       f = open('myfile.txt')\n       s = f.readline()\n       i = int(s.strip())\n   except OSError as err:\n       print(\"OS error:\", err)\n   except ValueError:\n       print(\"Could not convert data to an integer.\")\n   except Exception as err:\n       print(f\"Unexpected {err=}, {type(err)=}\")\n       raise\n\nThe :keyword:`try` ... :keyword:`except` statement has an optional *else\nclause*, which, when present, must follow all *except clauses*.  It is useful\nfor code that must be executed if the *try clause* does not raise an exception.\nFor example::",
+          ">>> try:\n   ...     raise KeyboardInterrupt\n   ... finally:\n   ...     print('Goodbye, world!')\n   ...\n   Goodbye, world!\n   Traceback (most recent call last):\n     File \"<stdin>\", line 2, in <module>\n       raise KeyboardInterrupt\n   KeyboardInterrupt\n\nIf a :keyword:`finally` clause is present, the :keyword:`!finally`\nclause will execute as the last task before the :keyword:`try`\nstatement completes. The :keyword:`!finally` clause runs whether or\nnot the :keyword:`!try` statement produces an exception. The following\npoints discuss more complex cases when an exception occurs:",
+          "def ask_ok(prompt, retries=4, reminder='Please try again!'):\n       while True:\n           reply = input(prompt)\n           if reply in {'y', 'ye', 'yes'}:\n               return True\n           if reply in {'n', 'no', 'nop', 'nope'}:\n               return False\n           retries = retries - 1\n           if retries < 0:\n               raise ValueError('invalid user response')\n           print(reminder)\n\nThis function can be called in several ways:\n\n* giving only the mandatory argument:\n  ``ask_ok('Do you really want to quit?')``\n* giving one of the optional arguments:\n  ``ask_ok('OK to overwrite the file?', 2)``\n* or even giving all arguments:\n  ``ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!')``",
+          "* If an exception occurs which does not match the exception named in the *except\n  clause*, it is passed on to outer :keyword:`try` statements; if no handler is\n  found, it is an *unhandled exception* and execution stops with an error message.\n\nA :keyword:`try` statement may have more than one *except clause*, to specify\nhandlers for different exceptions.  At most one handler will be executed.\nHandlers only handle exceptions that occur in the corresponding *try clause*,\nnot in other handlers of the same :keyword:`!try` statement.  An *except clause*\nmay name multiple exceptions as a parenthesized tuple, for example::\n\n   ... except (RuntimeError, TypeError, NameError):\n   ...     pass"
+        ],
+        "retrieved_ids": [
+          "tutorial__errors.rst:0014",
+          "tutorial__errors.rst:0025",
+          "tutorial__errors.rst:0013",
+          "tutorial__errors.rst:0023",
+          "tutorial__controlflow.rst:0034",
+          "tutorial__errors.rst:0008"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "tutorial__errors.rst:0014",
+            "tutorial__errors.rst:0025",
+            "tutorial__errors.rst:0013",
+            "tutorial__errors.rst:0023",
+            "tutorial__controlflow.rst:0034",
+            "tutorial__errors.rst:0008"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4446; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 5825.85,
+          "input_tokens": 2476,
+          "output_tokens": 1570,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=8066",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 2529.9,
+          "input_tokens": 2255,
+          "output_tokens": 226,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "first_in_process"
+    },
+    {
+      "id": "q02",
+      "question": "What happens when a non-cancellation exception occurs inside an asyncio.TaskGroup?",
+      "reference": "The remaining tasks in the group are cancelled. The group waits for its tasks. Non-cancellation exceptions are grouped into an ExceptionGroup or BaseExceptionGroup; KeyboardInterrupt and SystemExit receive special handling.",
+      "reference_source": "library__asyncio-task.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.9951690642451756,
+        "context_precision": 0.4777777777618519,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "When a non-cancellation exception occurs inside an `asyncio.TaskGroup`, the task group's behavior is as follows:\n\n1.  **Cancellation of remaining tasks**: The first time any task in the group fails with an exception other than `asyncio.CancelledError`, the remaining tasks in the group are cancelled [library__asyncio-task.rst:0016].\n2.  **Exception aggregation**: Once all tasks have finished, if any tasks have failed with an exception other than `asyncio.CancelledError`, those exceptions are combined into an `ExceptionGroup` or `BaseExceptionGroup` (as appropriate), which is then raised [library__asyncio-task.rst:0017].\n3.  **Special handling for `KeyboardInterrupt`/`SystemExit`**: If any task fails with `KeyboardInterrupt` or `SystemExit`, the task group still cancels the remaining tasks and waits for them to finish, but the initial `KeyboardInterrupt` or `SystemExit` exception is re-raised instead of being wrapped in an `ExceptionGroup` or `BaseExceptionGroup` [library__asyncio-task.rst:0017].\n\n[library__asyncio-task.rst:0016] [library__asyncio-task.rst:0017] [library__asyncio-task.rst:0071]",
+        "metrics": {
+          "retrieval_ms": 37.82191703794524,
+          "mcp_ms": 0.0,
+          "llm_ms": 22494.32237498695,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 8168.9,
+              "input_tokens": 2234,
+              "output_tokens": 430,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 14325.42,
+              "input_tokens": 1467,
+              "output_tokens": 284,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 19445.31,
+          "quota_wait_ms": 0.0,
+          "total_ms": 22553.77,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          "Task groups preserve the cancellation count\nreported by :meth:`asyncio.Task.cancelling`.\n\n.. versionchanged:: 3.13\n\n   Improved handling of simultaneous internal and external cancellations\n   and correct preservation of cancellation counts.\n\nTerminating a Task Group\n------------------------\n\nWhile terminating a task group is not natively supported by the standard\nlibrary, termination can be achieved by adding an exception-raising task\nto the task group and ignoring the raised exception:\n\n.. code-block:: python\n\n   import asyncio\n   from asyncio import TaskGroup\n\n   class TerminateTaskGroup(Exception):\n       \"\"\"Exception raised to terminate a task group.\"\"\"",
+          "The first time any of the tasks belonging to the group fails\nwith an exception other than :exc:`asyncio.CancelledError`,\nthe remaining tasks in the group are cancelled.\nNo further tasks can then be added to the group.\nAt this point, if the body of the ``async with`` statement is still active\n(i.e., :meth:`~object.__aexit__` hasn't been called yet),\nthe task directly containing the ``async with`` statement is also cancelled.\nThe resulting :exc:`asyncio.CancelledError` will interrupt an ``await``,\nbut it will not bubble out of the containing ``async with`` statement.",
+          "The asyncio components that enable structured concurrency, like\n:class:`asyncio.TaskGroup` and :func:`asyncio.timeout`,\nare implemented using cancellation internally and might misbehave if\na coroutine swallows :exc:`asyncio.CancelledError`. Similarly, user code\nshould not generally call :meth:`uncancel <asyncio.Task.uncancel>`.\nHowever, in cases when suppressing :exc:`asyncio.CancelledError` is\ntruly desired, it is necessary to also call ``uncancel()`` to completely\nremove the cancellation state.\n\n.. _taskgroups:\n\nTask Groups\n===========\n\nTask groups combine a task creation API with a convenient\nand reliable way to wait for all tasks in the group to finish.\n\n.. class:: TaskGroup()",
+          "Task groups are careful not to mix up the internal cancellation used to\n\"wake up\" their :meth:`~object.__aexit__` with cancellation requests\nfor the task in which they are running made by other parties.\nIn particular, when one task group is syntactically nested in another,\nand both experience an exception in one of their child tasks simultaneously,\nthe inner task group will process its exceptions, and then the outer task group\nwill receive another cancellation and process its own exceptions.\n\nIn the case where a task group is cancelled externally and also must\nraise an :exc:`ExceptionGroup`, it will call the parent task's\n:meth:`~asyncio.Task.cancel` method. This ensures that a\n:exc:`asyncio.CancelledError` will be raised at the next\n:keyword:`await`, so the cancellation is not lost.",
+          "Once all tasks have finished, if any tasks have failed\nwith an exception other than :exc:`asyncio.CancelledError`,\nthose exceptions are combined in an\n:exc:`ExceptionGroup` or :exc:`BaseExceptionGroup`\n(as appropriate; see their documentation)\nwhich is then raised.\n\nTwo base exceptions are treated specially:\nIf any task fails with :exc:`KeyboardInterrupt` or :exc:`SystemExit`,\nthe task group still cancels the remaining tasks and waits for them,\nbut then the initial :exc:`KeyboardInterrupt` or :exc:`SystemExit`\nis re-raised instead of :exc:`ExceptionGroup` or :exc:`BaseExceptionGroup`.",
+          ".. method:: uncancel()\n\n      Decrement the count of cancellation requests to this Task.\n\n      Returns the remaining number of cancellation requests.\n\n      Note that once execution of a cancelled task completed, further\n      calls to :meth:`uncancel` are ineffective.\n\n      .. versionadded:: 3.11\n\n      This method is used by asyncio's internals and isn't expected to be\n      used by end-user code.  In particular, if a Task gets successfully\n      uncancelled, this allows for elements of structured concurrency like\n      :ref:`taskgroups` and :func:`asyncio.timeout` to continue running,\n      isolating cancellation to the respective structured block.\n      For example::"
+        ],
+        "retrieved_ids": [
+          "library__asyncio-task.rst:0020",
+          "library__asyncio-task.rst:0016",
+          "library__asyncio-task.rst:0013",
+          "library__asyncio-task.rst:0019",
+          "library__asyncio-task.rst:0017",
+          "library__asyncio-task.rst:0071"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__asyncio-task.rst:0020",
+            "library__asyncio-task.rst:0016",
+            "library__asyncio-task.rst:0013",
+            "library__asyncio-task.rst:0019",
+            "library__asyncio-task.rst:0017",
+            "library__asyncio-task.rst:0071"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4332; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 8168.9,
+          "input_tokens": 2234,
+          "output_tokens": 430,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=5530",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 14325.42,
+          "input_tokens": 1467,
+          "output_tokens": 284,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "warm"
+    },
+    {
+      "id": "q03",
+      "question": "How should I bind external values in a sqlite3 query?",
+      "reference": "Use placeholders and pass values separately to execute rather than building a query with string formatting. SQLite supports question-mark placeholders and named placeholders.",
+      "reference_source": "library__sqlite3.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5333064766576379,
+        "context_precision": 0.8055555555287036,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "Binding external values in SQLite3 queries uses parameter placeholders. The `parameters` argument can be a **sequence** (for `?` placeholders) or a **dict** (for `:named` placeholders).\n\n**Qmark style** (positional `?`):\n- Parameters must be an iterable whose length matches the number of placeholders; otherwise a `ProgrammingError` is raised.\n- Example from documentation: `cur.executemany(\"INSERT INTO data VALUES(?)\", rows)` [library__sqlite3.rst:0086]\n\n**Named style** (named `:name`):\n- Parameters must be a `dict` (or subclass) containing keys for all named parameters; extra items are silently ignored.\n- Example from documentation: `cur.execute(\"INSERT INTO data VALUES (:name)\", {\"name\": \"John\"})` [library__sqlite3.rst:0115]\n\nBoth styles are supported by the `execute()` and `executemany()` methods. Use `execute()` for single queries and `executemany()` for bulk binding.\n\n[library__sqlite3.rst:0086] [library__sqlite3.rst:0115]",
+        "metrics": {
+          "retrieval_ms": 38.55416597798467,
+          "mcp_ms": 0.0,
+          "llm_ms": 5213.594959001057,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 2386.29,
+              "input_tokens": 2590,
+              "output_tokens": 726,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 2827.31,
+              "input_tokens": 1837,
+              "output_tokens": 251,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 2785.68,
+          "quota_wait_ms": 0.0,
+          "total_ms": 5271.88,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          ":param str sql:\n         A single SQL DML statement.\n\n      :param parameters:\n         An :term:`!iterable` of parameters to bind with\n         the placeholders in *sql*.\n         See :ref:`sqlite3-placeholders`.\n      :type parameters: :term:`iterable`\n\n      :raises ProgrammingError:\n         If *sql* contains more than one SQL statement,\n         or is not a DML statement.\n\n      Example:\n\n      .. testcode:: sqlite3.cursor\n\n         rows = [\n             (\"row1\",),\n             (\"row2\",),\n         ]\n         # cur is an sqlite3.Cursor object\n         cur.executemany(\"INSERT INTO data VALUES(?)\", rows)\n\n      .. testcleanup:: sqlite3.cursor\n\n         con.close()\n\n      .. note::",
+          "# example from SQLite wiki\n         con.execute(\"CREATE VIRTUAL TABLE recipe USING fts3(name, ingredients)\")\n         con.executescript(\"\"\"\n             INSERT INTO recipe (name, ingredients) VALUES('broccoli stew', 'broccoli peppers cheese tomatoes');\n             INSERT INTO recipe (name, ingredients) VALUES('pumpkin stew', 'pumpkin onions garlic celery');\n             INSERT INTO recipe (name, ingredients) VALUES('broccoli pie', 'broccoli cheese onions flour');\n             INSERT INTO recipe (name, ingredients) VALUES('pumpkin pie', 'pumpkin sugar flour butter');\n             \"\"\")\n         for row in con.execute(\"SELECT rowid, name, ingredients FROM recipe WHERE name MATCH 'pie'\"):\n             print(row)\n\n   .. method:: load_extension(path, /, *, entrypoint=None)",
+          "An SQL statement may use one of two kinds of placeholders:\nquestion marks (qmark style) or named placeholders (named style).\nFor the qmark style, *parameters* must be a\n:term:`sequence` whose length must match the number of placeholders,\nor a :exc:`ProgrammingError` is raised.\nFor the named style, *parameters* must be\nan instance of a :class:`dict` (or a subclass),\nwhich must contain keys for all named parameters;\nany extra items are ignored.\nHere's an example of both styles:\n\n.. testcode::\n\n   con = sqlite3.connect(\":memory:\")\n   cur = con.execute(\"CREATE TABLE lang(name, first_appeared)\")",
+          "You've now created an SQLite database using the :mod:`!sqlite3` module,\ninserted data and retrieved values from it in multiple ways.\n\n.. _SQL injection attacks: https://en.wikipedia.org/wiki/SQL_injection\n.. _The Schema Table: https://www.sqlite.org/schematab.html\n.. _cursors: https://en.wikipedia.org/wiki/Cursor_(databases)\n.. _flexible typing: https://www.sqlite.org/flextypegood.html\n.. _sqlite_master: https://www.sqlite.org/schematab.html\n.. _transactions: https://en.wikipedia.org/wiki/Database_transaction\n\n.. seealso::\n\n   * :ref:`sqlite3-howtos` for further reading:\n\n     * :ref:`sqlite3-placeholders`\n     * :ref:`sqlite3-adapters`\n     * :ref:`sqlite3-converters`\n     * :ref:`sqlite3-connection-context-manager`\n     * :ref:`sqlite3-howto-row-factory`",
+          "* Create a shared named in-memory database:\n\n.. testcode::\n\n   db = \"file:mem1?mode=memory&cache=shared\"\n   con1 = sqlite3.connect(db, uri=True)\n   con2 = sqlite3.connect(db, uri=True)\n   with con1:\n       con1.execute(\"CREATE TABLE shared(data)\")\n       con1.execute(\"INSERT INTO shared VALUES(28)\")\n   res = con2.execute(\"SELECT data FROM shared\")\n   assert res.fetchone() == (28,)\n\n   con1.close()\n   con2.close()\n\nMore information about this feature, including a list of parameters,\ncan be found in the `SQLite URI documentation`_.\n\n.. _SQLite URI documentation: https://www.sqlite.org/uri.html\n\n\n.. _sqlite3-howto-row-factory:\n\nHow to create and use row factories\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          ".. doctest::\n\n   >>> con = sqlite3.connect(\":memory:\")\n   >>> con.row_factory = sqlite3.Row\n\nQueries now return :class:`!Row` objects:\n\n.. doctest::\n\n   >>> res = con.execute(\"SELECT 'Earth' AS name, 6378 AS radius\")\n   >>> row = res.fetchone()\n   >>> row.keys()\n   ['name', 'radius']\n   >>> row[0]         # Access by index.\n   'Earth'\n   >>> row[\"name\"]    # Access by name.\n   'Earth'\n   >>> row[\"RADIUS\"]  # Column names are case-insensitive.\n   6378\n   >>> con.close()\n\n.. note::\n\n    The ``FROM`` clause can be omitted in the ``SELECT`` statement, as in the\n    above example. In such cases, SQLite returns a single row with columns\n    defined by expressions, e.g. literals, with the given aliases\n    ``expr AS alias``."
+        ],
+        "retrieved_ids": [
+          "library__sqlite3.rst:0086",
+          "library__sqlite3.rst:0063",
+          "library__sqlite3.rst:0115",
+          "library__sqlite3.rst:0012",
+          "library__sqlite3.rst:0133",
+          "library__sqlite3.rst:0135"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__sqlite3.rst:0086",
+            "library__sqlite3.rst:0063",
+            "library__sqlite3.rst:0115",
+            "library__sqlite3.rst:0012",
+            "library__sqlite3.rst:0133",
+            "library__sqlite3.rst:0135"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4545; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 2386.29,
+          "input_tokens": 2590,
+          "output_tokens": 726,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=6201",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 2827.31,
+          "input_tokens": 1837,
+          "output_tokens": 251,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "warm"
+    },
+    {
+      "id": "q04",
+      "question": "Why does csv documentation recommend opening files with newline=\"\"?",
+      "reference": "The csv module performs its own newline handling. Opening with newline=\"\" avoids incorrect embedded-newline interpretation and extra carriage returns on platforms using CRLF.",
+      "reference_source": "library__csv.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5950621699694973,
+        "context_precision": 0.9999999999833333,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "The Python `csv` module recommends opening files with `newline=\"\"` to ensure correct newline interpretation, particularly for quoted fields and platforms using `\\r\\n` line endings. Without this parameter, newlines embedded inside quoted fields will not be interpreted correctly, and on Windows or other platforms using `\\r\\n` line endings, an extra `\\r` will be added to the output. The csv module performs its own universal newline handling, so specifying `newline=\"\"` is always safe and should be the default practice [library__csv.rst:0003, library__csv.rst:0004, library__csv.rst:0037].",
+        "metrics": {
+          "retrieval_ms": 37.81991696450859,
+          "mcp_ms": 0.0,
+          "llm_ms": 4025.332499993965,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 1340.75,
+              "input_tokens": 2080,
+              "output_tokens": 336,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 2684.58,
+              "input_tokens": 1349,
+              "output_tokens": 138,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 1805.68,
+          "quota_wait_ms": 0.0,
+          "total_ms": 4104.44,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          "import csv\n   for row in csv.reader(['one,two,three']):\n       print(row)\n\n\n.. rubric:: Footnotes\n\n.. [1] If ``newline=''`` is not specified, newlines embedded inside quoted fields\n   will not be interpreted correctly, and on platforms that use ``\\r\\n`` linendings\n   on write an extra ``\\r`` will be added.  It should always be safe to specify\n   ``newline=''``, since the csv module does its own\n   (:term:`universal <universal newlines>`) newline handling.",
+          ".. _csv-contents:\n\nModule Contents\n---------------\n\nThe :mod:`csv` module defines the following functions:\n\n\n.. index::\n   single: universal newlines; csv.reader function\n\n.. function:: reader(csvfile, dialect='excel', **fmtparams)",
+          "Return a :ref:`reader object <reader-objects>` that will process\n   lines from the given *csvfile*.  A csvfile must be an iterable of\n   strings, each in the reader's defined csv format.\n   A csvfile is most commonly a file-like object or list.\n   If *csvfile* is a file object,\n   it should be opened with ``newline=''``. [1]_  An optional\n   *dialect* parameter can be given which is used to define a set of parameters\n   specific to a particular CSV dialect.  It may be an instance of a subclass of\n   the :class:`Dialect` class or one of the strings returned by the\n   :func:`list_dialects` function.  The other optional *fmtparams* keyword arguments\n   can be given to override individual formatting parameters in the current",
+          "Reading a file with an alternate format::\n\n   import csv\n   with open('passwd', newline='') as f:\n       reader = csv.reader(f, delimiter=':', quoting=csv.QUOTE_NONE)\n       for row in reader:\n           print(row)\n\nThe corresponding simplest possible writing example is::\n\n   import csv\n   with open('some.csv', 'w', newline='') as f:\n       writer = csv.writer(f)\n       writer.writerows(someiterable)\n\nSince :func:`open` is used to open a CSV file for reading, the file\nwill by default be decoded into unicode using the system default\nencoding (see :func:`locale.getencoding`).  To decode a file\nusing a different encoding, use the ``encoding`` argument of open::",
+          "import csv\n   with open('some.csv', newline='', encoding='utf-8') as f:\n       reader = csv.reader(f)\n       for row in reader:\n           print(row)\n\nThe same applies to writing in something other than the system default\nencoding: specify the encoding argument when opening the output file.\n\nRegistering a new dialect::\n\n   import csv\n   csv.register_dialect('unixpwd', delimiter=':', quoting=csv.QUOTE_NONE)\n   with open('passwd', newline='') as f:\n       reader = csv.reader(f, 'unixpwd')\n\nA slightly more advanced use of the reader --- catching and reporting errors::",
+          ".. index::\n   single: csv\n   pair: data; tabular\n\n--------------\n\nThe so-called CSV (Comma Separated Values) format is the most common import and\nexport format for spreadsheets and databases.  CSV format was used for many\nyears prior to attempts to describe the format in a standardized way in\n:rfc:`4180`.  The lack of a well-defined standard means that subtle differences\noften exist in the data produced and consumed by different applications.  These\ndifferences can make it annoying to process CSV files from multiple sources.\nStill, while the delimiters and quoting characters vary, the overall format is\nsimilar enough that it is possible to write a single module which can\nefficiently manipulate such data, hiding the details of reading and writing the\ndata from the programmer."
+        ],
+        "retrieved_ids": [
+          "library__csv.rst:0037",
+          "library__csv.rst:0003",
+          "library__csv.rst:0004",
+          "library__csv.rst:0034",
+          "library__csv.rst:0035",
+          "library__csv.rst:0001"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__csv.rst:0037",
+            "library__csv.rst:0003",
+            "library__csv.rst:0004",
+            "library__csv.rst:0034",
+            "library__csv.rst:0035",
+            "library__csv.rst:0001"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=3714; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 1340.75,
+          "input_tokens": 2080,
+          "output_tokens": 336,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=4633",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 2684.58,
+          "input_tokens": 1349,
+          "output_tokens": 138,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "warm"
+    },
+    {
+      "id": "q05",
+      "question": "What does functools.lru_cache do, and which arguments can it cache?",
+      "reference": "It caches recent function calls up to a bounded size, using a dictionary. Arguments must be hashable. It exposes cache_info and cache_clear. It is not appropriate for impure functions or calls needing distinct mutable objects.",
+      "reference_source": "library__functools.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 0.8095238095238095,
+        "answer_relevance": 0.9807729998844987,
+        "context_precision": 0.9999999999833333,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "`functools.lru_cache` is a decorator that applies a least-recently-used (LRU) caching strategy to a function, storing up to `maxsize` most recent calls to avoid repeated expensive computations [library__functools.rst:0013].\n\nThe decorator accepts two arguments: `maxsize` and `typed`. `maxsize` controls the maximum number of entries kept in the cache (default 128; pass `None` for an unbounded cache) [library__functools.rst:0013]. `typed` is a boolean that, when `True`, treats calls with different argument types as distinct entries (e.g., `f(1)` and `f(1.0)` are cached separately) [library__functools.rst:0013].\n\nThe cache only accepts hashable arguments. Positional and keyword arguments must be hashable; unhashable types like lists or dictionaries will raise a `TypeError` [library__functools.rst:0010]. Distinct argument patterns\u2014such as differing positional order or keyword argument order\u2014result in separate cache entries [library__functools.rst:0010].\n\nTo inspect cache effectiveness, the decorated function gains a `cache_info()` method returning hits, misses, maxsize, and currsize, and a `cache_clear()` method to invalidate the cache [library__functools.rst:0013]. The original function is accessible via the `__wrapped__` attribute [library__functools.rst:0013].\n\n[library__functools.rst:0013] [library__functools.rst:0010] [library__functools.rst:0013]",
+        "metrics": {
+          "retrieval_ms": 45.41820799931884,
+          "mcp_ms": 0.0,
+          "llm_ms": 19425.025708042085,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 3402.53,
+              "input_tokens": 2488,
+              "output_tokens": 1256,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 16022.49,
+              "input_tokens": 2055,
+              "output_tokens": 378,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 3859.37,
+          "quota_wait_ms": 0.0,
+          "total_ms": 19498.73,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          ".. testsetup:: default\n\n   import functools\n   from functools import *\n\n--------------\n\nThe :mod:`functools` module is for higher-order functions: functions that act on\nor return other functions. In general, any callable object can be treated as a\nfunction for the purposes of this module.\n\nThe :mod:`functools` module defines the following functions:\n\n.. decorator:: cache(user_function)\n\n   Simple lightweight unbounded function cache.  Sometimes called\n   `\"memoize\" <https://en.wikipedia.org/wiki/Memoization>`_.\n\n   Returns the same as ``lru_cache(maxsize=None)``, creating a thin\n   wrapper around a dictionary lookup for the function arguments.  Because it\n   never needs to evict old values, this is smaller and faster than\n   :func:`lru_cache` with a size limit.\n\n   For example::",
+          "In general, the LRU cache should only be used when you want to reuse\n   previously computed values.  Accordingly, it doesn't make sense to cache\n   functions with side-effects, functions that need to create\n   distinct mutable objects on each call (such as generators and async functions),\n   or impure functions such as time() or random().\n\n   Example of an LRU cache for static web content::\n\n        @lru_cache(maxsize=32)\n        def get_pep(num):\n            'Retrieve text of a Python Enhancement Proposal'\n            resource = f'https://peps.python.org/pep-{num:04d}'\n            try:\n                with urllib.request.urlopen(resource) as s:\n                    return s.read()\n            except urllib.error.HTTPError:\n                return 'Not Found'",
+          "It is possible for the wrapped function to be called more than once if\n   another thread makes an additional call before the initial call has been\n   completed and cached.\n\n   Since a dictionary is used to cache results, the positional and keyword\n   arguments to the function must be :term:`hashable`.\n\n   Distinct argument patterns may be considered to be distinct calls with\n   separate cache entries.  For example, ``f(a=1, b=2)`` and ``f(b=2, a=1)``\n   differ in their keyword argument order and may have two separate cache\n   entries.\n\n   If *user_function* is specified, it must be a callable. This allows the\n   *lru_cache* decorator to be applied directly to a user function, leaving\n   the *maxsize* at its default value of 128::",
+          "def __call__(self, *args):\n            if args in self.cache:\n                self.cache.move_to_end(args)\n                timestamp, result = self.cache[args]\n                if time() - timestamp <= self.maxage:\n                    return result\n            result = self.func(*args)\n            self.cache[args] = time(), result\n            if len(self.cache) > self.maxsize:\n                self.cache.popitem(last=False)\n            return result\n\n\n.. testcode::\n\n    class MultiHitLRUCache:\n        \"\"\" LRU cache that defers caching a result until\n            it has been requested multiple times.\n\n            To avoid flushing the LRU cache with one-time requests,\n            we don't cache until a request has been made more than once.\n\n        \"\"\"",
+          "Example::\n\n       sorted(iterable, key=cmp_to_key(locale.strcoll))  # locale-aware sort order\n\n   For sorting examples and a brief sorting tutorial, see :ref:`sortinghowto`.\n\n   .. versionadded:: 3.2\n\n\n.. decorator:: lru_cache(user_function)\n               lru_cache(maxsize=128, typed=False)\n\n   Decorator to wrap a function with a memoizing callable that saves up to the\n   *maxsize* most recent calls.  It can save time when an expensive or I/O bound\n   function is periodically called with the same arguments.\n\n   The cache is threadsafe so that the wrapped function can be used in\n   multiple threads.  This means that the underlying data structure will\n   remain coherent during concurrent updates.",
+          "To help measure the effectiveness of the cache and tune the *maxsize*\n   parameter, the wrapped function is instrumented with a :func:`cache_info`\n   function that returns a :term:`named tuple` showing *hits*, *misses*,\n   *maxsize* and *currsize*.\n\n   The decorator also provides a :func:`cache_clear` function for clearing or\n   invalidating the cache.\n\n   The original underlying function is accessible through the\n   :attr:`__wrapped__` attribute.  This is useful for introspection, for\n   bypassing the cache, or for rewrapping the function with a different cache.\n\n   The cache keeps references to the arguments and return values until they age\n   out of the cache or until the cache is cleared."
+        ],
+        "retrieved_ids": [
+          "library__functools.rst:0001",
+          "library__functools.rst:0015",
+          "library__functools.rst:0010",
+          "library__collections.rst:0074",
+          "library__functools.rst:0009",
+          "library__functools.rst:0013"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__functools.rst:0001",
+            "library__functools.rst:0015",
+            "library__functools.rst:0010",
+            "library__collections.rst:0074",
+            "library__functools.rst:0009",
+            "library__functools.rst:0013"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4768; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 3402.53,
+          "input_tokens": 2488,
+          "output_tokens": 1256,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=7671",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 16022.49,
+          "input_tokens": 2055,
+          "output_tokens": 378,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "warm"
+    },
+    {
+      "id": "q06",
+      "question": "What is the purpose of a Python virtual environment?",
+      "reference": "A virtual environment isolates a Python interpreter and a set of installed packages so applications can use different versions without conflicting with each other.",
+      "reference_source": "tutorial__venv.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.9868927900463719,
+        "context_precision": 0.608333333318125,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "A Python virtual environment serves to contain a specific Python interpreter and its required software libraries and binaries, isolating them from other environments and the operating system's global installation. These environments are typically stored in a project directory (conventionally named ``.venv`` or ``venv``) and are intentionally disposable\u2014easily deleted and recreated from scratch without losing project code. To use one, the environment is \"activated\" via a script in its binary directory, which prepends that directory to your ``PATH`` so that running ``python`` invokes the environment's interpreter and installed scripts can be used without full paths [library__venv.rst:0002, library__venv.rst:0013, library__venv.rst:0004].\n\n[library__venv.rst:0002] [library__venv.rst:0013] [library__venv.rst:0004]",
+        "metrics": {
+          "retrieval_ms": 38.087124994490296,
+          "mcp_ms": 0.0,
+          "llm_ms": 5483.099999953993,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 2010.9,
+              "input_tokens": 2042,
+              "output_tokens": 468,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 3472.2,
+              "input_tokens": 1364,
+              "output_tokens": 203,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 2375.14,
+          "quota_wait_ms": 0.0,
+          "total_ms": 5538.95,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          "* ``bin_path`` - The script path for the virtual environment.\n\n        * ``bin_name`` - The name of the script path relative to the virtual\n          environment location. Used for ``__VENV_BIN_NAME__`` in activation\n          scripts (see :meth:`install_scripts`).\n\n        * ``env_exe`` - The name of the Python interpreter in the virtual\n          environment. Used for ``__VENV_PYTHON__`` in activation scripts\n          (see :meth:`install_scripts`).\n\n        * ``env_exec_cmd`` - The name of the Python interpreter, taking into\n          account filesystem redirections. This can be used to run Python in\n          the virtual environment.",
+          "A virtual environment is (amongst other things):\n\n* Used to contain a specific Python interpreter and software libraries and\n  binaries which are needed to support a project (library or application). These\n  are by default isolated from software in other virtual environments and Python\n  interpreters and libraries installed in the operating system.\n\n* Contained in a directory, conventionally named ``.venv`` or ``venv`` in\n  the project directory, or under a container directory for lots of virtual\n  environments, such as ``~/.virtualenvs``.\n\n* Not checked into source control systems such as Git.\n\n* Considered as disposable -- it should be simple to delete and recreate it from\n  scratch. You don't place any project code in the environment.",
+          "Creates virtual Python environments in one or more target directories.\n\n   positional arguments:\n     ENV_DIR               A directory to create the environment in.",
+          "A virtual environment may be \"activated\" using a script in its binary directory\n(``bin`` on POSIX; ``Scripts`` on Windows).\nThis will prepend that directory to your :envvar:`PATH`, so that running\n:program:`python` will invoke the environment's Python interpreter\nand you can run installed scripts without having to use their full path.\nThe invocation of the activation script is platform-specific\n(:samp:`{<venv>}` must be replaced by the path to the directory\ncontaining the virtual environment):",
+          ".. code-block:: shell\n\n    python -m venv /path/to/new/virtual/environment\n\nThis creates the target directory (including parent directories as needed)\nand places a :file:`pyvenv.cfg` file in it with a ``home`` key\npointing to the Python installation from which the command was run.\nIt also creates a :file:`bin` (or :file:`Scripts` on Windows) subdirectory\ncontaining a copy or symlink of the Python executable\n(as appropriate for the platform or arguments used at environment creation time).\nIt also creates a :file:`lib/pythonX.Y/site-packages` subdirectory\n(on Windows, this is :file:`Lib\\site-packages`).\nIf an existing directory is specified, it will be re-used.\n\n.. versionchanged:: 3.5\n   The use of ``venv`` is now recommended for creating virtual environments.",
+          ".. index:: pair: Environments; virtual\n\n--------------\n\n.. _venv-def:\n.. _venv-intro:\n\nThe :mod:`!venv` module supports creating lightweight \"virtual environments\",\neach with their own independent set of Python packages installed in\ntheir :mod:`site` directories.\nA virtual environment is created on top of an existing\nPython installation, known as the virtual environment's \"base\" Python, and may\noptionally be isolated from the packages in the base environment,\nso only those explicitly installed in the virtual environment are available.\n\nWhen used from within a virtual environment, common installation tools such as\n:pypi:`pip` will install Python packages into a virtual environment\nwithout needing to be told to do so explicitly.\n\nA virtual environment is (amongst other things):"
+        ],
+        "retrieved_ids": [
+          "library__venv.rst:0029",
+          "library__venv.rst:0002",
+          "library__venv.rst:0006",
+          "library__venv.rst:0013",
+          "library__venv.rst:0004",
+          "library__venv.rst:0001"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__venv.rst:0029",
+            "library__venv.rst:0002",
+            "library__venv.rst:0006",
+            "library__venv.rst:0013",
+            "library__venv.rst:0004",
+            "library__venv.rst:0001"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=3873; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 2010.9,
+          "input_tokens": 2042,
+          "output_tokens": 468,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=5277",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 3472.2,
+          "input_tokens": 1364,
+          "output_tokens": 203,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "warm"
+    },
+    {
+      "id": "q07",
+      "question": "What does dataclasses.field(default_factory=list) solve?",
+      "reference": "A default factory is a zero-argument callable used when a default field value is needed. Using list creates a separate mutable list for each instance rather than sharing one list.",
+      "reference_source": "library__dataclasses.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.8896100549383292,
+        "context_precision": 0.99999999998,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "The core purpose of `dataclasses.field(default_factory=list)` is to create a **new list instance each time** a dataclass is instantiated, avoiding the shared-mutable-default pitfall. In standard Python, assigning a mutable default like `x: list = []` causes all instances to share the same list object; using `default_factory=list` bypasses this by calling the factory function at instance creation time. [library__dataclasses.rst:0050]\n\nThis pattern is necessary because the `@dataclass` decorator replaces class-level field attributes with their default values. Without a factory, omitting an explicit default would delete the class attribute entirely. The `default_factory` parameter provides a runtime callback that returns the default value, ensuring each new instance gets its own mutable object. [library__dataclasses.rst:0039] [library__typing.rst:0156]\n\nIn Python 3.11+, the validation of default values shifted from checking for specific mutable types (list, dict, set) to checking for hashability\u2014unhashable objects are now disallowed as defaults, which approximately approximates mutability. [library__dataclasses.rst:0052]\n\n[library__dataclasses.rst:0050]",
+        "metrics": {
+          "retrieval_ms": 36.713083973154426,
+          "mcp_ms": 0.0,
+          "llm_ms": 23025.01566603314,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 2309.07,
+              "input_tokens": 2472,
+              "output_tokens": 448,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 20715.94,
+              "input_tokens": 1607,
+              "output_tokens": 270,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 3080.67,
+          "quota_wait_ms": 0.0,
+          "total_ms": 23085.34,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          "Using default factory functions is a way to create new instances of\nmutable types as default values for fields::\n\n  @dataclass\n  class D:\n      x: list = field(default_factory=list)\n\n  assert D().x is not D().x\n\n.. versionchanged:: 3.11\n   Instead of looking for and disallowing objects of type :class:`list`,\n   :class:`dict`, or :class:`set`, unhashable objects are now not allowed as\n   default values.  Unhashability is used to approximate\n   mutability.\n\nDescriptor-typed fields\n-----------------------\n\nFields that are assigned :ref:`descriptor objects <descriptors>` as their\ndefault value have the following special behaviors:",
+          ".. versionadded:: 3.10\n\n   If the default value of a field is specified by a call to\n   :func:`!field`, then the class attribute for this field will be\n   replaced by the specified *default* value.  If *default* is not\n   provided, then the class attribute will be deleted.  The intent is\n   that after the :func:`@dataclass <dataclass>` decorator runs, the class\n   attributes will all contain the default values for the fields, just\n   as if the default value itself were specified.  For example,\n   after::\n\n     @dataclass\n     class C:\n         x: int\n         y: int = field(repr=False)\n         z: int = field(repr=False, default=10)\n         t: int = 20",
+          "@dataclass\n     class C:\n         mylist: list[int] = field(default_factory=list)\n\n     c = C()\n     c.mylist += [1, 2, 3]\n\n   As shown above, the :const:`MISSING` value is a sentinel object used to\n   detect if some parameters are provided by the user. This sentinel is\n   used because ``None`` is a valid value for some parameters with\n   a distinct meaning.  No code should directly use the :const:`MISSING` value.\n\n   The parameters to :func:`!field` are:\n\n   - *default*: If provided, this will be the default value for this\n     field.  This is needed because the :func:`!field` call itself\n     replaces the normal position of the default value.",
+          "* To determine whether a field contains a default value, :func:`@dataclass <dataclass>`\n  will call the descriptor's :meth:`!__get__` method using its class access\n  form: ``descriptor.__get__(obj=None, type=cls)``.  If the\n  descriptor returns a value in this case, it will be used as the\n  field's default. On the other hand, if the descriptor raises\n  :exc:`AttributeError` in this situation, no default value will be\n  provided for the field.\n\n::\n\n  class IntConversionDescriptor:\n      def __init__(self, *, default):\n          self._default = default\n\n      def __set_name__(self, owner, name):\n          self._name = \"_\" + name\n\n      def __get__(self, obj, type):\n          if obj is None:\n              return self._default\n\n          return getattr(obj, self._name, self._default)",
+          "* - Parameter name\n        - Description\n      * - ``init``\n        - Indicates whether the field should be included in the\n          synthesized ``__init__`` method. If unspecified, ``init`` defaults to\n          ``True``.\n      * - ``default``\n        - Provides the default value for the field.\n      * - ``default_factory``\n        - Provides a runtime callback that returns the\n          default value for the field. If neither ``default`` nor\n          ``default_factory`` are specified, the field is assumed to have no\n          default value and must be provided a value when the class is\n          instantiated.\n      * - ``factory``\n        - An alias for the ``default_factory`` parameter on field specifiers.\n      * - ``kw_only``",
+          ".. _dataclasses-class-variables:\n\nClass variables\n---------------\n\nOne of the few places where :func:`@dataclass <dataclass>` actually inspects the type\nof a field is to determine if a field is a class variable as defined\nin :pep:`526`.  It does this by checking if the type of the field is\n:data:`typing.ClassVar`.  If a field is a ``ClassVar``, it is excluded\nfrom consideration as a field and is ignored by the dataclass\nmechanisms.  Such ``ClassVar`` pseudo-fields are not returned by the\nmodule-level :func:`fields` function.\n\n.. _dataclasses-init-only-variables:\n\nInit-only variables\n-------------------"
+        ],
+        "retrieved_ids": [
+          "library__dataclasses.rst:0050",
+          "library__dataclasses.rst:0023",
+          "library__dataclasses.rst:0019",
+          "library__dataclasses.rst:0052",
+          "library__typing.rst:0156",
+          "library__dataclasses.rst:0039"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__dataclasses.rst:0050",
+            "library__dataclasses.rst:0023",
+            "library__dataclasses.rst:0019",
+            "library__dataclasses.rst:0052",
+            "library__typing.rst:0156",
+            "library__dataclasses.rst:0039"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4392; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 2309.07,
+          "input_tokens": 2472,
+          "output_tokens": 448,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=5592",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 20715.94,
+          "input_tokens": 1607,
+          "output_tokens": 270,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "warm"
+    },
+    {
+      "id": "q08",
+      "question": "How does a contextlib.contextmanager generator manage cleanup?",
+      "reference": "The generator must yield exactly one value. Code before yield sets up the context. Code after yield performs cleanup. An exception in the with body is raised at the yield point, so cleanup can use try/finally.",
+      "reference_source": "library__contextlib.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.7183257115350679,
+        "context_precision": 0.91666666664375,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "A `contextlib.contextmanager` generator manages cleanup as a **single-use** context manager when used with a `with` statement. After the generator yields, execution resumes after the `yield` point; if the generator is used again, it raises a `RuntimeError` because the underlying generator fails to yield on the second invocation [library__contextlib.rst:0052]. The decorator supports multiple invocations as decorators only because a new generator instance is implicitly created on each function call [library__contextlib.rst:0007]. Cleanup of multiple resources is handled by `ExitStack`, which maintains a stack of callbacks invoked in reverse order upon closing, either explicitly or at the end of a `with` statement [library__contextlib.rst:0048]. Callbacks registered via `ExitStack.callback` cannot take parameters; resources must be accessed as closure variables [library__contextlib.rst:0048].\n\n[library__contextlib.rst:0052] [library__contextlib.rst:0007] [library__contextlib.rst:0048]",
+        "metrics": {
+          "retrieval_ms": 55.95916701713577,
+          "mcp_ms": 0.0,
+          "llm_ms": 5738.612542045303,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 2196.74,
+              "input_tokens": 2150,
+              "output_tokens": 888,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 3541.87,
+              "input_tokens": 1654,
+              "output_tokens": 238,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 2575.63,
+          "quota_wait_ms": 0.0,
+          "total_ms": 5812.02,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          "Files are an example of effectively single use context managers, since\nthe first :keyword:`with` statement will close the file, preventing any\nfurther IO operations using that file object.\n\nContext managers created using :func:`contextmanager` are also single use\ncontext managers, and will complain about the underlying generator failing\nto yield if an attempt is made to use them a second time::\n\n    >>> from contextlib import contextmanager\n    >>> @contextmanager\n    ... def singleuse():\n    ...     print(\"Before\")\n    ...     yield\n    ...     print(\"After\")\n    ...\n    >>> cm = singleuse()\n    >>> with cm:\n    ...     pass\n    ...\n    Before\n    After\n    >>> with cm:\n    ...     pass\n    ...\n    Traceback (most recent call last):\n        ...\n    RuntimeError: generator didn't yield",
+          "from contextlib import ExitStack\n\n   with ExitStack() as stack:\n       @stack.callback\n       def cleanup_resources():\n           ...\n       result = perform_operation()\n       if result:\n           stack.pop_all()\n\nDue to the way the decorator protocol works, a callback function\ndeclared this way cannot take any parameters. Instead, any resources to\nbe released must be accessed as closure variables.\n\n\nUsing a context manager as a function decorator\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n:class:`ContextDecorator` makes it possible to use a context manager in\nboth an ordinary ``with`` statement and also as a function decorator.",
+          ":func:`contextmanager` uses :class:`ContextDecorator` so the context managers\n   it creates can be used as decorators as well as in :keyword:`with` statements.\n   When used as a decorator, a new generator instance is implicitly created on\n   each function call (this allows the otherwise \"one-shot\" context managers\n   created by :func:`contextmanager` to meet the requirement that context\n   managers support multiple invocations in order to be used as decorators).\n\n   .. versionchanged:: 3.2\n      Use of :class:`ContextDecorator`.\n\n\n.. decorator:: asynccontextmanager\n\n   Similar to :func:`~contextlib.contextmanager`, but creates an\n   :ref:`asynchronous context manager <async-context-managers>`.",
+          ":mod:`!contextlib` --- Utilities for :keyword:`!with`\\ -statement contexts\n==========================================================================\n\n.. module:: contextlib\n   :synopsis: Utilities for with-statement contexts.\n\n**Source code:** :source:`Lib/contextlib.py`\n\n--------------\n\nThis module provides utilities for common tasks involving the :keyword:`with`\nstatement. For more information see also :ref:`typecontextmanager` and\n:ref:`context-managers`.\n\n\nUtilities\n---------\n\nFunctions and classes provided:\n\n.. class:: AbstractContextManager",
+          "If a particular application uses this pattern a lot, it can be simplified\neven further by means of a small helper class::\n\n   from contextlib import ExitStack\n\n   class Callback(ExitStack):\n       def __init__(self, callback, /, *args, **kwds):\n           super().__init__()\n           self.callback(callback, *args, **kwds)\n\n       def cancel(self):\n           self.pop_all()\n\n   with Callback(cleanup_resources) as cb:\n       result = perform_operation()\n       if result:\n           cb.cancel()\n\nIf the resource cleanup isn't already neatly bundled into a standalone\nfunction, then it is still possible to use the decorator form of\n:meth:`ExitStack.callback` to declare the resource cleanup in\nadvance::\n\n   from contextlib import ExitStack",
+          "Each instance maintains a stack of registered callbacks that are called in\n   reverse order when the instance is closed (either explicitly or implicitly\n   at the end of a :keyword:`with` statement). Note that callbacks are *not*\n   invoked implicitly when the context stack instance is garbage collected.\n\n   This stack model is used so that context managers that acquire their\n   resources in their ``__init__`` method (such as file objects) can be\n   handled correctly."
+        ],
+        "retrieved_ids": [
+          "library__contextlib.rst:0052",
+          "library__contextlib.rst:0048",
+          "library__contextlib.rst:0007",
+          "library__contextlib.rst:0000",
+          "library__contextlib.rst:0047",
+          "library__contextlib.rst:0029"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__contextlib.rst:0052",
+            "library__contextlib.rst:0048",
+            "library__contextlib.rst:0007",
+            "library__contextlib.rst:0000",
+            "library__contextlib.rst:0047",
+            "library__contextlib.rst:0029"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4219; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 2196.74,
+          "input_tokens": 2150,
+          "output_tokens": 888,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=6700",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 3541.87,
+          "input_tokens": 1654,
+          "output_tokens": 238,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "warm"
+    },
+    {
+      "id": "q09",
+      "question": "What do json.dumps and json.loads return?",
+      "reference": "dumps serializes a Python object to a JSON-formatted str. loads deserializes a JSON document from str, bytes, or bytearray to Python objects.",
+      "reference_source": "library__json.rst",
+      "mode": "routed",
+      "metrics": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.884530069991953,
+        "context_precision": 0.8099999999838,
+        "context_recall": 1.0
+      },
+      "run": {
+        "status": "ok",
+        "answer": "json.dumps returns a JSON string representation of a Python object. For example, given `x = [1, 'simple', 'list']`, calling `json.dumps(x)` produces the string `'[1, \"simple\", \"list\"]'`. [tutorial__inputoutput.rst:0028]\n\njson.loads returns a Python object from a JSON string. For example, `json.loads('[\"foo\", {\"bar\":[\"baz\", null, 1.0, 2]}]')` returns the list `['foo', {'bar': ['baz', None, 1.0, 2]}]`. [library__json.rst:0004]",
+        "metrics": {
+          "retrieval_ms": 178.32487501436844,
+          "mcp_ms": 0.0,
+          "llm_ms": 4168.702499999199,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 2140.46,
+              "input_tokens": 2494,
+              "output_tokens": 858,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 2028.24,
+              "input_tokens": 1871,
+              "output_tokens": 142,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 2751.95,
+          "quota_wait_ms": 0.0,
+          "total_ms": 4377.01,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [],
+        "retrieved_contexts": [
+          ".. note::\n   The JSON format is commonly used by modern applications to allow for data\n   exchange.  Many programmers are already familiar with it, which makes\n   it a good choice for interoperability.\n\nIf you have an object ``x``, you can view its JSON string representation with a\nsimple line of code::\n\n   >>> import json\n   >>> x = [1, 'simple', 'list']\n   >>> json.dumps(x)\n   '[1, \"simple\", \"list\"]'\n\nAnother variant of the :func:`~json.dumps` function, called :func:`~json.dump`,\nsimply serializes the object to a :term:`text file`.  So if ``f`` is a\n:term:`text file` object opened for writing, we can do this::\n\n   json.dump(x, f)\n\nTo decode the object again, if ``f`` is a :term:`binary file` or\n:term:`text file` object which has been opened for reading::\n\n   x = json.load(f)",
+          "It also understands ``NaN``, ``Infinity``, and ``-Infinity`` as their\n   corresponding ``float`` values, which is outside the JSON spec.\n\n   *object_hook* is an optional function that will be called with the result of\n   every JSON object decoded and its return value will be used in place of the\n   given :class:`dict`.  This can be used to provide custom deserializations\n   (e.g. to support `JSON-RPC <https://www.jsonrpc.org>`_ class hinting).",
+          "x = json.load(f)\n\n.. note::\n   JSON files must be encoded in UTF-8. Use ``encoding=\"utf-8\"`` when opening\n   JSON file as a :term:`text file` for both of reading and writing.\n\nThis simple serialization technique can handle lists and dictionaries, but\nserializing arbitrary class instances in JSON requires a bit of extra effort.\nThe reference for the :mod:`json` module contains an explanation of this.\n\n.. seealso::\n\n   :mod:`pickle` - the pickle module",
+          ".. function:: loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\n\n   Deserialize *s* (a :class:`str`, :class:`bytes` or :class:`bytearray`\n   instance containing a JSON document) to a Python object using this\n   :ref:`conversion table <json-to-py-table>`.\n\n   The other arguments have the same meaning as in :func:`load`.\n\n   If the data being deserialized is not a valid JSON document, a\n   :exc:`JSONDecodeError` will be raised.\n\n   .. versionchanged:: 3.6\n      *s* can now be of type :class:`bytes` or :class:`bytearray`. The\n      input encoding should be UTF-8, UTF-16 or UTF-32.\n\n   .. versionchanged:: 3.9\n      The keyword argument *encoding* has been removed.\n\n\nEncoders and Decoders\n---------------------",
+          "Decoding JSON::\n\n    >>> import json\n    >>> json.loads('[\"foo\", {\"bar\":[\"baz\", null, 1.0, 2]}]')\n    ['foo', {'bar': ['baz', None, 1.0, 2]}]\n    >>> json.loads('\"\\\\\"foo\\\\bar\"')\n    '\"foo\\x08ar'\n    >>> from io import StringIO\n    >>> io = StringIO('[\"streaming API\"]')\n    >>> json.load(io)\n    ['streaming API']\n\nSpecializing JSON object decoding::\n\n    >>> import json\n    >>> def as_complex(dct):\n    ...     if '__complex__' in dct:\n    ...         return complex(dct['real'], dct['imag'])\n    ...     return dct\n    ...\n    >>> json.loads('{\"__complex__\": true, \"real\": 1, \"imag\": 2}',\n    ...     object_hook=as_complex)\n    (1+2j)\n    >>> import decimal\n    >>> json.loads('1.1', parse_float=decimal.Decimal)\n    Decimal('1.1')\n\nExtending :class:`JSONEncoder`::",
+          "Rather than having users constantly writing and debugging code to save\ncomplicated data types to files, Python allows you to use the popular data\ninterchange format called `JSON (JavaScript Object Notation)\n<https://json.org>`_.  The standard module called :mod:`json` can take Python\ndata hierarchies, and convert them to string representations; this process is\ncalled :dfn:`serializing`.  Reconstructing the data from the string representation\nis called :dfn:`deserializing`.  Between serializing and deserializing, the\nstring representing the object may have been stored in a file or data, or\nsent over a network connection to some distant machine."
+        ],
+        "retrieved_ids": [
+          "tutorial__inputoutput.rst:0028",
+          "library__json.rst:0021",
+          "tutorial__inputoutput.rst:0029",
+          "library__json.rst:0018",
+          "library__json.rst:0004",
+          "tutorial__inputoutput.rst:0027"
+        ],
+        "agents": [
+          "research"
+        ]
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "tutorial__inputoutput.rst:0028",
+            "library__json.rst:0021",
+            "tutorial__inputoutput.rst:0029",
+            "library__json.rst:0018",
+            "library__json.rst:0004",
+            "tutorial__inputoutput.rst:0027"
+          ],
+          "k": 6
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4173; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 2140.46,
+          "input_tokens": 2494,
+          "output_tokens": 858,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=5866",
+          "account_tier": "free",
+          "fallback": "disabled"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 2028.24,
+          "input_tokens": 1871,
+          "output_tokens": 142,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback"
+        }
+      ],
+      "status": "complete",
+      "phase": "first_in_process"
+    }
+  ],
+  "judge_calls": 110,
+  "complete": false,
+  "evaluation_scope": "full_fixed_set",
+  "latency_scope": "local engine; excludes app service initialization; not Cloud Run cold start",
+  "invocations": [
+    "2026-10-27T02:30:04.925876+00:00",
+    "2026-10-27T02:44:21.743169+00:00"
+  ],
+  "judge_pacing": [
+    {
+      "started_at_utc": "2026-10-27T02:44:21.743176+00:00",
+      "interval_seconds": 3.0
+    }
+  ]
+}

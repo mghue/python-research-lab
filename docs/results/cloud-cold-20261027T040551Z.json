@@ -1,0 +1,165 @@
+{
+  "url": "https://python-research-lab-qvspnzyesq-uw.a.run.app",
+  "query": "How does asyncio.TaskGroup handle a failing task?",
+  "phase_label_source": "Cloud Run AUTOSCALING startup log falls inside this client request interval; a new instance differs from the deployment instance.",
+  "rows": [
+    {
+      "phase": "cold",
+      "client_started_at_utc": "2026-10-27T04:05:23.398881+00:00",
+      "client_finished_at_utc": "2026-10-27T04:05:51.476251+00:00",
+      "client_ttft_ms": 26486.380000016652,
+      "client_total_ms": 28077.020250028,
+      "server_metrics": {
+        "retrieval_ms": 1889.4458659999991,
+        "mcp_ms": 0.0,
+        "llm_ms": 5654.249060000002,
+        "calls": [
+          {
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 3715.99,
+            "input_tokens": 2190,
+            "output_tokens": 1546,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          },
+          {
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "ms": 1938.26,
+            "input_tokens": 2108,
+            "output_tokens": 135,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback"
+          }
+        ],
+        "ttft_ms": 5987.56,
+        "quota_wait_ms": 0.0,
+        "total_ms": 7608.52,
+        "estimated_generation_usd": 0.0,
+        "generation_cost_complete": true
+      },
+      "traces": [
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "research",
+          "pending": [
+            "research"
+          ],
+          "completed": [],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "9d8a3856-14a8-4bb4-9314-14f00c47b360"
+        },
+        {
+          "kind": "rag_retrieval",
+          "agent": "research",
+          "ids": [
+            "library__asyncio-task.rst:0016",
+            "library__asyncio-task.rst:0022",
+            "library__asyncio-task.rst:0021",
+            "library__asyncio-task.rst:0020",
+            "library__asyncio-task.rst:0015",
+            "library__asyncio-task.rst:0013"
+          ],
+          "k": 6,
+          "request_id": "9d8a3856-14a8-4bb4-9314-14f00c47b360"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4109; no capability threshold crossed",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "9d8a3856-14a8-4bb4-9314-14f00c47b360"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "research",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+          "ms": 3715.99,
+          "input_tokens": 2190,
+          "output_tokens": 1546,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "9d8a3856-14a8-4bb4-9314-14f00c47b360"
+        },
+        {
+          "kind": "agent_route",
+          "agent": "supervisor",
+          "next": "synthesis",
+          "pending": [],
+          "completed": [
+            "research"
+          ],
+          "features": {
+            "live": false,
+            "code": false,
+            "synthesis": false,
+            "long": false
+          },
+          "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+          "request_id": "9d8a3856-14a8-4bb4-9314-14f00c47b360"
+        },
+        {
+          "kind": "llm_route",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=7814",
+          "account_tier": "free",
+          "fallback": "disabled",
+          "request_id": "9d8a3856-14a8-4bb4-9314-14f00c47b360"
+        },
+        {
+          "kind": "llm_usage",
+          "agent": "synthesis",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "ms": 1938.26,
+          "input_tokens": 2108,
+          "output_tokens": 135,
+          "estimated_usd": 0.0,
+          "account_tier": "free",
+          "usage_available": true,
+          "succeeded": true,
+          "cost_basis": "operator-confirmed free plan, no paid fallback",
+          "request_id": "9d8a3856-14a8-4bb4-9314-14f00c47b360"
+        }
+      ],
+      "cold_start_verified": true,
+      "startup_log": {
+        "labels": {
+          "instanceId": "0010dd86074e545cb1f41fbc25eaa5f0e509d461453ce30be3b9a0c05e73e951919d524bf4305648ece6d84609453502226242785aef9c631e20dbed4817bf4924b74d2dc07963191e49ae6898a35cbd322cf1a8574634c7"
+        },
+        "resource": {
+          "labels": {
+            "revision_name": "python-research-lab-00002-4w2"
+          }
+        },
+        "textPayload": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.",
+        "timestamp": "2026-10-27T04:05:24.104053Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "repository": "python/cpython",
+  "tag": "v3.13.0",
+  "documents": [
+    {
+      "id": "tutorial__appetite.rst",
+      "path": "tutorial/appetite.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/appetite.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/appetite.rst",
+      "sha256": "c5766ddd864601b50b54a1882f2fbec67945d421339ddea67cd545d3b0ffad55",
+      "bytes": 4507
+    },
+    {
+      "id": "tutorial__interpreter.rst",
+      "path": "tutorial/interpreter.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/interpreter.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/interpreter.rst",
+      "sha256": "8f8d649e94b4058e2485a625cd43c0b3edfeb3c4c69e0c674dded783cd241698",
+      "bytes": 6514
+    },
+    {
+      "id": "tutorial__introduction.rst",
+      "path": "tutorial/introduction.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/introduction.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/introduction.rst",
+      "sha256": "63064d9dbec912a6d0e89089b16544e5488fbdc06293be4fa8df3c64d37739f0",
+      "bytes": 18984
+    },
+    {
+      "id": "tutorial__controlflow.rst",
+      "path": "tutorial/controlflow.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/controlflow.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/controlflow.rst",
+      "sha256": "e5da06f2db7559a6539f9a8f48f3ceaa4395f82800160f48f8c4208f4be57c27",
+      "bytes": 40760
+    },
+    {
+      "id": "tutorial__datastructures.rst",
+      "path": "tutorial/datastructures.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/datastructures.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/datastructures.rst",
+      "sha256": "3c2b7a87519b3e7b1513f5fbb12c9d37ba715c402a6bf032f1b584d555eb979b",
+      "bytes": 24846
+    },
+    {
+      "id": "tutorial__modules.rst",
+      "path": "tutorial/modules.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/modules.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/modules.rst",
+      "sha256": "b391a3d94b7dd61785cb7749ba36837735404693eed3172248f5be2101eda16b",
+      "bytes": 25513
+    },
+    {
+      "id": "tutorial__inputoutput.rst",
+      "path": "tutorial/inputoutput.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/inputoutput.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/inputoutput.rst",
+      "sha256": "13e550fdc65948d88196eda0985221df240a1dce40dc456e858ef3a55611a606",
+      "bytes": 20596
+    },
+    {
+      "id": "tutorial__errors.rst",
+      "path": "tutorial/errors.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/errors.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/errors.rst",
+      "sha256": "c1d8deb184bce4aa005a03407d62312a774e38dd62ba73802e5e8ace030ae34e",
+      "bytes": 24234
+    },
+    {
+      "id": "tutorial__classes.rst",
+      "path": "tutorial/classes.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/classes.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/classes.rst",
+      "sha256": "fd28b82a81acda33c4997dc931ab63d5a4fea4ef65d820b579dcf2d4bf7304a4",
+      "bytes": 37042
+    },
+    {
+      "id": "tutorial__stdlib.rst",
+      "path": "tutorial/stdlib.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/stdlib.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/stdlib.rst",
+      "sha256": "f0f425a1346f45d5510b531295ac54c5f3c46e560712a51df7e7fafa833d0947",
+      "bytes": 11436
+    },
+    {
+      "id": "tutorial__stdlib2.rst",
+      "path": "tutorial/stdlib2.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/stdlib2.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/stdlib2.rst",
+      "sha256": "b38c38bd657b4f74b3a1d4168cd93dbbc233a78c9d8d4971cbfbec4a2143e183",
+      "bytes": 15197
+    },
+    {
+      "id": "tutorial__venv.rst",
+      "path": "tutorial/venv.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/venv.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/venv.rst",
+      "sha256": "f9dac36833979e1e2885ea9bdb1975548b6ff6fca7f57bb3ba6a77810c93d7ac",
+      "bytes": 7416
+    },
+    {
+      "id": "tutorial__whatnow.rst",
+      "path": "tutorial/whatnow.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/whatnow.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/whatnow.rst",
+      "sha256": "f2f4243d916a0403c405cfc74f643e715af121223b771fd620ff7361cfbeff38",
+      "bytes": 3197
+    },
+    {
+      "id": "tutorial__interactive.rst",
+      "path": "tutorial/interactive.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/interactive.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/interactive.rst",
+      "sha256": "9e89a965c17c29e7ae69b7fda7b0845644f846a81d11fe4f2d04ccf8c1ddde4e",
+      "bytes": 2417
+    },
+    {
+      "id": "tutorial__floatingpoint.rst",
+      "path": "tutorial/floatingpoint.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/tutorial/floatingpoint.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/floatingpoint.rst",
+      "sha256": "8e648340d27e4ad469e40a53f8b47389d8490a7b10ea828f0bc76186c3863a55",
+      "bytes": 13025
+    },
+    {
+      "id": "library__asyncio.rst",
+      "path": "library/asyncio.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/asyncio.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/asyncio.rst",
+      "sha256": "d174c1e012d07e684fbe5dc09af117522948bcd2869fadfda8b21ce64cb50c5b",
+      "bytes": 3105
+    },
+    {
+      "id": "library__asyncio-task.rst",
+      "path": "library/asyncio-task.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/asyncio-task.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/asyncio-task.rst",
+      "sha256": "f3cbb9d7f174f152127bb4eaea37784484f4a8c2db866d21aaf31edfce7ec7a1",
+      "bytes": 48445
+    },
+    {
+      "id": "library__asyncio-sync.rst",
+      "path": "library/asyncio-sync.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/asyncio-sync.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/asyncio-sync.rst",
+      "sha256": "ba6437543a230a3fba817bb7094314e4428bbb1412414be3b5e63e462bcb49b3",
+      "bytes": 12778
+    },
+    {
+      "id": "library__asyncio-queue.rst",
+      "path": "library/asyncio-queue.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/asyncio-queue.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/asyncio-queue.rst",
+      "sha256": "da1b0d5d1426237b5891ccb50b55bc9e38b9087f7e5378b482b294d617446901",
+      "bytes": 6740
+    },
+    {
+      "id": "library__concurrent.futures.rst",
+      "path": "library/concurrent.futures.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/concurrent.futures.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/concurrent.futures.rst",
+      "sha256": "b7badfc7248121ef632865bcecec4ce344fdd79818adeb94a65f5859376512f8",
+      "bytes": 22467
+    },
+    {
+      "id": "library__threading.rst",
+      "path": "library/threading.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/threading.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/threading.rst",
+      "sha256": "5612236bbe320182e07354fad4deca41673d5b2d511345d83d59562df017bda8",
+      "bytes": 45644
+    },
+    {
+      "id": "library__multiprocessing.rst",
+      "path": "library/multiprocessing.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/multiprocessing.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/multiprocessing.rst",
+      "sha256": "8b1499ffc14c92c3c76730a40d330e4deb1508c5235a18e5dff5118695ccf6ee",
+      "bytes": 114718
+    },
+    {
+      "id": "library__sqlite3.rst",
+      "path": "library/sqlite3.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/sqlite3.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/sqlite3.rst",
+      "sha256": "47ad881a6484d4eb0dd1cc8231f68675edbfe4d31c65596221113c3bc1060520",
+      "bytes": 94027
+    },
+    {
+      "id": "library__csv.rst",
+      "path": "library/csv.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/csv.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/csv.rst",
+      "sha256": "855994acbf3d91832e7e9206ef1d37f5dbaa8e7a2a30237e737e58071098dd8b",
+      "bytes": 22671
+    },
+    {
+      "id": "library__json.rst",
+      "path": "library/json.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/json.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/json.rst",
+      "sha256": "6533f6d5be67f903194ba4b92335d079552edb69c4c8fd45d6215de60358dd8e",
+      "bytes": 29219
+    },
+    {
+      "id": "library__pathlib.rst",
+      "path": "library/pathlib.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/pathlib.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/pathlib.rst",
+      "sha256": "c1d6793810ecd9a20d75030ce5489cd94151a1b71063b3052e4ae529351eda4c",
+      "bytes": 61084
+    },
+    {
+      "id": "library__typing.rst",
+      "path": "library/typing.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/typing.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/typing.rst",
+      "sha256": "50501a38524f1095732f96201aa958eaa40faacd6b7950350a2185b42f0af9d9",
+      "bytes": 131336
+    },
+    {
+      "id": "library__dataclasses.rst",
+      "path": "library/dataclasses.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/dataclasses.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/dataclasses.rst",
+      "sha256": "4939498e58fbf1d346e8d89a1d44d1264d818a9648eb2714e3762ec0e9a77c23",
+      "bytes": 32884
+    },
+    {
+      "id": "library__collections.rst",
+      "path": "library/collections.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/collections.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/collections.rst",
+      "sha256": "cce0d2738e494bd96d046392e5524a63f615405c7768cbc1bd1700bc178a454b",
+      "bytes": 53762
+    },
+    {
+      "id": "library__itertools.rst",
+      "path": "library/itertools.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/itertools.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/itertools.rst",
+      "sha256": "4daebb6755c23ae2a6791f508028836f2b5c2589287cc954c17dc498a9dc2eeb",
+      "bytes": 64405
+    },
+    {
+      "id": "library__functools.rst",
+      "path": "library/functools.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/functools.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/functools.rst",
+      "sha256": "a3f0dffd4973d3c0902107dbb67ead54af934a1d43ba5552e590c69f233f817a",
+      "bytes": 30009
+    },
+    {
+      "id": "library__contextlib.rst",
+      "path": "library/contextlib.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/contextlib.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/contextlib.rst",
+      "sha256": "52d24a482b0b2c2f36a0436ff515278f8ccf53325d4b3812b15b8b9960ed50bd",
+      "bytes": 37212
+    },
+    {
+      "id": "library__unittest.rst",
+      "path": "library/unittest.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/unittest.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/unittest.rst",
+      "sha256": "c582c777f4605bf749cd3cddd21a24cdbeab592c8995135d0cc38b7c51f106bf",
+      "bytes": 103797
+    },
+    {
+      "id": "library__logging.rst",
+      "path": "library/logging.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/logging.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/logging.rst",
+      "sha256": "98ddcad24e955f94b18c06a5970a8efa27a87f9caf8c84b61e87ae7b9256523a",
+      "bytes": 72826
+    },
+    {
+      "id": "library__argparse.rst",
+      "path": "library/argparse.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/argparse.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/argparse.rst",
+      "sha256": "22eb1672835ccebdac1088f1a3ff6da60386a80ea2bf228586cec598bbca6f02",
+      "bytes": 90151
+    },
+    {
+      "id": "library__ast.rst",
+      "path": "library/ast.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/ast.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/ast.rst",
+      "sha256": "c14f57d1a447b669c65af80e8db9ea1c96397195ea730c155a171600fab36a02",
+      "bytes": 87120
+    },
+    {
+      "id": "library__exceptions.rst",
+      "path": "library/exceptions.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/exceptions.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/exceptions.rst",
+      "sha256": "29e9908770df61e4b12ebcc95ed3bd386b7fd83c025c9d9758246a597d14a69c",
+      "bytes": 38512
+    },
+    {
+      "id": "library__subprocess.rst",
+      "path": "library/subprocess.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/subprocess.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/subprocess.rst",
+      "sha256": "f0576b87ff819aefceaff21ccf80194fa31c5792d0e878eb7cd86bfa5b95b537",
+      "bytes": 62669
+    },
+    {
+      "id": "library__venv.rst",
+      "path": "library/venv.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/venv.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/venv.rst",
+      "sha256": "27ed824c244170010a50b9b2c4d1358b2e75d7385f403748bb132a5bcd3b6f1c",
+      "bytes": 32020
+    },
+    {
+      "id": "library__os.rst",
+      "path": "library/os.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Doc/library/os.rst",
+      "source_url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/os.rst",
+      "sha256": "c4a4a02e0c37b60cebe1f21aabb1a3ba576d27277342822412492b1ebac3749f",
+      "bytes": 202419
+    }
+  ]
+}

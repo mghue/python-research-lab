@@ -1,0 +1,34 @@
+{
+  "data_store": "projects/453342228305/locations/global/collections/default_collection/dataStores/assignment2-python-sites",
+  "engine": "projects/453342228305/locations/global/collections/default_collection/engines/assignment2-python-live",
+  "serving_config": "projects/csci599-509705/locations/global/collections/default_collection/engines/assignment2-python-live/servingConfigs/default_search",
+  "sites": [
+    {
+      "uri_pattern": "peps.python.org/*",
+      "type": "INCLUDE",
+      "indexing_status": "not exposed by basic website search"
+    },
+    {
+      "uri_pattern": "docs.python.org/3/*",
+      "type": "INCLUDE",
+      "indexing_status": "not exposed by basic website search"
+    },
+    {
+      "uri_pattern": "www.python.org/downloads/*",
+      "type": "INCLUDE",
+      "indexing_status": "not exposed by basic website search"
+    }
+  ],
+  "advanced_indexing_requested": false,
+  "generative_add_on_requested": false,
+  "project": "csci599-509705",
+  "checked_at_utc": "2026-10-27T02:16:10.467365+00:00",
+  "credit_declaration": {
+    "remaining_usd_as_confirmed": 50.0,
+    "checked_on": "2026-10-26",
+    "expiry": "2027-08-24",
+    "reserve_usd": 10,
+    "note": "Operator-supplied current balance; this is not an automatic billing cutoff"
+  },
+  "live_search_verified": true
+}

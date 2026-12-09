@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv
+.git
+__pycache__
+.pytest_cache
+work
+tests
+
+data/embedding_model/onnx.tar.gz

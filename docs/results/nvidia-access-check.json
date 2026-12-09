@@ -1,0 +1,21 @@
+{
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "checked_at_utc": "2026-10-27T02:09:26.018886+00:00",
+  "streaming_verified": true,
+  "structured_json_verified": true,
+  "generation_usage": {
+    "agent": "research",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "ms": 392.76,
+    "input_tokens": 24,
+    "output_tokens": 2,
+    "estimated_usd": 0.0,
+    "account_tier": "free",
+    "usage_available": true,
+    "succeeded": true,
+    "cost_basis": "operator-confirmed free plan, no paid fallback"
+  },
+  "judge_calls": 1
+}

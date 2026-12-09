@@ -1,0 +1,1851 @@
+{
+  "test": "intentional local code-tool failure; real remaining providers and retrieval",
+  "events": [
+    {
+      "event": "trace",
+      "data": {
+        "kind": "agent_route",
+        "agent": "supervisor",
+        "next": "research",
+        "pending": [
+          "research",
+          "code",
+          "summary"
+        ],
+        "completed": [],
+        "features": {
+          "live": false,
+          "code": true,
+          "synthesis": true,
+          "long": false
+        },
+        "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "id": "tutorial__introduction.rst:0019",
+        "source": "tutorial__introduction.rst",
+        "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/introduction.rst",
+        "text": ".. _tut-lists:\n\nLists\n-----\n\nPython knows a number of *compound* data types, used to group together other\nvalues.  The most versatile is the *list*, which can be written as a list of\ncomma-separated values (items) between square brackets.  Lists might contain\nitems of different types, but usually the items all have the same type. ::\n\n   >>> squares = [1, 4, 9, 16, 25]\n   >>> squares\n   [1, 4, 9, 16, 25]\n\nLike strings (and all other built-in :term:`sequence` types), lists can be\nindexed and sliced::\n\n   >>> squares[0]  # indexing returns the item\n   1\n   >>> squares[-1]\n   25\n   >>> squares[-3:]  # slicing returns a new list\n   [9, 16, 25]\n\nLists also support operations like concatenation::\n\n   >>> squares + [36, 49, 64, 81, 100]\n   [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]"
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "id": "tutorial__datastructures.rst:0023",
+        "source": "tutorial__datastructures.rst",
+        "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/datastructures.rst",
+        "text": ">>> x, y, z = t\n\nThis is called, appropriately enough, *sequence unpacking* and works for any\nsequence on the right-hand side.  Sequence unpacking requires that there are as\nmany variables on the left side of the equals sign as there are elements in the\nsequence.  Note that multiple assignment is really just a combination of tuple\npacking and sequence unpacking.\n\n\n.. _tut-sets:\n\nSets\n====\n\nPython also includes a data type for *sets*.  A set is an unordered collection\nwith no duplicate elements.  Basic uses include membership testing and\neliminating duplicate entries.  Set objects also support mathematical operations\nlike union, intersection, difference, and symmetric difference."
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "id": "tutorial__datastructures.rst:0019",
+        "source": "tutorial__datastructures.rst",
+        "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/datastructures.rst",
+        "text": "A tuple consists of a number of values separated by commas, for instance::\n\n   >>> t = 12345, 54321, 'hello!'\n   >>> t[0]\n   12345\n   >>> t\n   (12345, 54321, 'hello!')\n   >>> # Tuples may be nested:\n   >>> u = t, (1, 2, 3, 4, 5)\n   >>> u\n   ((12345, 54321, 'hello!'), (1, 2, 3, 4, 5))\n   >>> # Tuples are immutable:\n   >>> t[0] = 88888\n   Traceback (most recent call last):\n     File \"<stdin>\", line 1, in <module>\n   TypeError: 'tuple' object does not support item assignment\n   >>> # but they can contain mutable objects:\n   >>> v = ([1, 2, 3], [3, 2, 1])\n   >>> v\n   ([1, 2, 3], [3, 2, 1])"
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "id": "library__typing.rst:0019",
+        "source": "library__typing.rst",
+        "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/typing.rst",
+        "text": ":class:`list` only accepts one type argument, so a type checker would emit an\nerror on the ``y`` assignment above. Similarly,\n:class:`~collections.abc.Mapping` only accepts two type arguments: the first\nindicates the type of the keys, and the second indicates the type of the\nvalues.\n\nUnlike most other Python containers, however, it is common in idiomatic Python\ncode for tuples to have elements which are not all of the same type. For this\nreason, tuples are special-cased in Python's typing system. :class:`tuple`\naccepts *any number* of type arguments::\n\n   # OK: ``x`` is assigned to a tuple of length 1 where the sole element is an int\n   x: tuple[int] = (5,)\n\n   # OK: ``y`` is assigned to a tuple of length 2;\n   # element 1 is an int, element 2 is a str\n   y: tuple[int, str] = (5, \"foo\")"
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "id": "tutorial__controlflow.rst:0002",
+        "source": "tutorial__controlflow.rst",
+        "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/controlflow.rst",
+        "text": ".. _tut-for:\n\n:keyword:`!for` Statements\n==========================\n\n.. index::\n   pair: statement; for\n\nThe :keyword:`for` statement in Python differs a bit from what you may be used\nto in C or Pascal.  Rather than always iterating over an arithmetic progression\nof numbers (like in Pascal), or giving the user the ability to define both the\niteration step and halting condition (as C), Python's :keyword:`!for` statement\niterates over the items of any sequence (a list or a string), in the order that\nthey appear in the sequence.  For example (no pun intended):\n\n.. One suggestion was to give a real C example here, but that may only serve to\n   confuse non-C programmers.\n\n::"
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "id": "tutorial__datastructures.rst:0010",
+        "source": "tutorial__datastructures.rst",
+        "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/datastructures.rst",
+        "text": "squares = list(map(lambda x: x**2, range(10)))\n\nor, equivalently::\n\n   squares = [x**2 for x in range(10)]\n\nwhich is more concise and readable.\n\nA list comprehension consists of brackets containing an expression followed\nby a :keyword:`!for` clause, then zero or more :keyword:`!for` or :keyword:`!if`\nclauses.  The result will be a new list resulting from evaluating the expression\nin the context of the :keyword:`!for` and :keyword:`!if` clauses which follow it.\nFor example, this listcomp combines the elements of two lists if they are not\nequal::\n\n   >>> [(x, y) for x in [1,2,3] for y in [3,1,4] if x != y]\n   [(1, 3), (1, 4), (2, 3), (2, 1), (2, 4), (3, 1), (3, 4)]\n\nand it's equivalent to::"
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "rag_retrieval",
+        "agent": "research",
+        "ids": [
+          "tutorial__introduction.rst:0019",
+          "tutorial__datastructures.rst:0023",
+          "tutorial__datastructures.rst:0019",
+          "library__typing.rst:0019",
+          "tutorial__controlflow.rst:0002",
+          "tutorial__datastructures.rst:0010"
+        ],
+        "k": 6
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "llm_route",
+        "agent": "research",
+        "provider": "cloudflare",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4565; no capability threshold crossed",
+        "account_tier": "free",
+        "fallback": "disabled"
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "llm_usage",
+        "agent": "research",
+        "provider": "cloudflare",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "ms": 4021.1,
+        "input_tokens": 2924,
+        "output_tokens": 1336,
+        "estimated_usd": 0.0,
+        "account_tier": "free",
+        "usage_available": true,
+        "succeeded": true,
+        "cost_basis": "operator-confirmed free plan, no paid fallback"
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "agent_route",
+        "agent": "supervisor",
+        "next": "code",
+        "pending": [
+          "code",
+          "summary"
+        ],
+        "completed": [
+          "research"
+        ],
+        "features": {
+          "live": false,
+          "code": true,
+          "synthesis": true,
+          "long": false
+        },
+        "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "worker_error",
+        "agent": "code",
+        "stage": "worker",
+        "type": "RuntimeError"
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "agent_route",
+        "agent": "supervisor",
+        "next": "summary",
+        "pending": [
+          "summary"
+        ],
+        "completed": [
+          "research",
+          "code"
+        ],
+        "features": {
+          "live": false,
+          "code": true,
+          "synthesis": true,
+          "long": false
+        },
+        "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "source_outline",
+        "agent": "summary",
+        "result": "[{'source': 'tutorial__introduction.rst', 'headings': ['Using Python as a Calculator', 'Numbers', 'Text', 'Lists', 'First Steps Towards Programming']}, {'source': 'tutorial__datastructures.rst', 'headings': ['More on Lists', 'Using Lists as Stacks', 'Using Lists as Queues', 'List Comprehensions', 'Nested List Comprehensions', 'The :keyword:`!del` statement', 'Tuples and Sequences', 'Sets', 'Dictionaries', 'Looping Techniques', 'More on Conditions', 'Comparing Sequences and Other Types']}, {'source': 'library__typing.rst', 'headings': [':mod:`typing` --- Support for type hints', 'Specification for the Python Type System', 'Type aliases', 'NewType', 'Annotating callable objects', 'Generics', 'Annotating tuples', 'The type of class objects', 'Annotating generators and coroutines', 'User-defined generic types', 'The :data:`Any` type', 'Nominal vs structural subtyping', 'Module contents', 'Special typing primitives', 'Protocols', 'ABCs for working with IO', 'Functions and decorators', 'Introspection helpers', 'Constant', 'Deprecated aliases', 'Deprecation Timeline of Major Features']}, {'source': 'tutorial__controlflow.rst', 'headings': [':keyword:`!if` Statements', ':keyword:`!for` Statements', 'The :func:`range` Function', ':keyword:`!break` and :keyword:`!continue` Statements', ':keyword:`!else` Clauses on Loops', ':keyword:`!pass` Statements', ':keyword:`!match` Statements', 'Defining Functions', 'More on Defining Functions', 'Default Argument Values', 'Keyword Arguments', \"It's really very, VERY runny, sir.\", 'Special parameters', 'Positional-or-Keyword Arguments', 'Positional-Only Parameters', 'Keyword-Only Arguments', 'Function Examples', 'Recap', 'Arbitrary Argument Lists', 'Unpacking Argument Lists', 'Lambda Expressions', 'Documentation Strings', 'Function Annotations', 'Intermezzo: Coding Style']}]"
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "llm_route",
+        "agent": "summary",
+        "provider": "cloudflare",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=summary, evidence_chars=8601; no capability threshold crossed",
+        "account_tier": "free",
+        "fallback": "disabled"
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "llm_usage",
+        "agent": "summary",
+        "provider": "cloudflare",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "ms": 6146.68,
+        "input_tokens": 5320,
+        "output_tokens": 1632,
+        "estimated_usd": 0.0,
+        "account_tier": "free",
+        "usage_available": true,
+        "succeeded": true,
+        "cost_basis": "operator-confirmed free plan, no paid fallback"
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "agent_route",
+        "agent": "supervisor",
+        "next": "synthesis",
+        "pending": [],
+        "completed": [
+          "research",
+          "code",
+          "summary"
+        ],
+        "features": {
+          "live": false,
+          "code": true,
+          "synthesis": true,
+          "long": false
+        },
+        "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated."
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "llm_route",
+        "agent": "synthesis",
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=True, synthesis=True, long=False, evidence_chars=9764",
+        "account_tier": "free",
+        "fallback": "disabled"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Python"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " lists"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " are"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " mutable"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ordered"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " collections"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " defined"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " with"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " square"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " brackets"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " `"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "[]"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "`."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Elements"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " can"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " be"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " modified"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " after"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " creation"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " indexed"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " sliced"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " and"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " concaten"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "ated"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Tu"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "ples"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " are"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " immutable"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ordered"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " collections"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " defined"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " with"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " parentheses"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " `"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "()`."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " They"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " support"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " indexing"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " and"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " slic"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "ing"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " but"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " do"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " not"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " allow"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " item"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " assignment"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " or"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " element"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " modification"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " after"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " creation"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "."
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "t"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "utorial"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "__"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "int"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "roduction"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".r"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "st"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "9"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "t"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "utorial"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "__"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "d"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "atas"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "tr"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "uctures.rst:0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "9"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]\n\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "```"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "python"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "#"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " List"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " example"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "s"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "quares"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ="
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "4"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "9"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "6"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "2"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "5"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "s"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "quares"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ="
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " #"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " mutation"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " is"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " allowed"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "print"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "(s"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "quares"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ")"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " #"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "4"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "9"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "6"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "2"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "5"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]\n\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "#"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Tuple"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " example"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "t"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ="
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "2"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "3"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "4"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "5"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "5"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "4"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "3"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "2"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " '"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "hello"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "!"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "'\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "try"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "   "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " t"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ="
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "8"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "8"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "8"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "8"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "8"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " #"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " mutation"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " raises"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Type"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Error"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "except"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Type"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Error"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " as"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " e"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "   "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " print"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "(e"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ")"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " #"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " '"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "tuple"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "'"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " object"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " does"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " not"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " support"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " item"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " assignment"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "```\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "[t"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "utorial"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "__"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "int"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "roduction"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".r"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "st"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "9"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ["
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "t"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "utorial"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "__"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "d"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "atas"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "tr"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "uctures"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".r"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "st"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "9"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]"
+      }
+    },
+    {
+      "event": "trace",
+      "data": {
+        "kind": "llm_usage",
+        "agent": "synthesis",
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "ms": 4328.53,
+        "input_tokens": 3350,
+        "output_tokens": 255,
+        "estimated_usd": 0.0,
+        "account_tier": "free",
+        "usage_available": true,
+        "succeeded": true,
+        "cost_basis": "operator-confirmed free plan, no paid fallback"
+      }
+    },
+    {
+      "event": "done",
+      "data": {
+        "status": "degraded",
+        "answer": "Python lists are mutable, ordered collections defined with square brackets `[]`. Elements can be modified after creation, indexed, sliced, and concatenated. Tuples are immutable, ordered collections defined with parentheses `()`. They support indexing and slicing but do not allow item assignment or element modification after creation. [tutorial__introduction.rst:0019] [tutorial__datastructures.rst:0019]\n\n```python\n# List example\nsquares = [1, 4, 9, 16, 25]\nsquares[0] = 100  # mutation is allowed\nprint(squares)  # [100, 4, 9, 16, 25]\n\n# Tuple example\nt = 12345, 54321, 'hello!'\ntry:\n    t[0] = 88888  # mutation raises TypeError\nexcept TypeError as e:\n    print(e)  # 'tuple' object does not support item assignment\n```\n[tutorial__introduction.rst:0019] [tutorial__datastructures.rst:0019]",
+        "metrics": {
+          "retrieval_ms": 108.94991701934487,
+          "mcp_ms": 0.0,
+          "llm_ms": 14496.303000021726,
+          "calls": [
+            {
+              "agent": "research",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 4021.1,
+              "input_tokens": 2924,
+              "output_tokens": 1336,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "summary",
+              "provider": "cloudflare",
+              "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+              "ms": 6146.68,
+              "input_tokens": 5320,
+              "output_tokens": 1632,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            },
+            {
+              "agent": "synthesis",
+              "provider": "nvidia",
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "ms": 4328.53,
+              "input_tokens": 3350,
+              "output_tokens": 255,
+              "estimated_usd": 0.0,
+              "account_tier": "free",
+              "usage_available": true,
+              "succeeded": true,
+              "cost_basis": "operator-confirmed free plan, no paid fallback"
+            }
+          ],
+          "ttft_ms": 10744.44,
+          "quota_wait_ms": 0.0,
+          "total_ms": 14626.85,
+          "estimated_generation_usd": 0.0,
+          "generation_cost_complete": true
+        },
+        "failures": [
+          {
+            "agent": "code",
+            "stage": "worker",
+            "type": "RuntimeError"
+          }
+        ],
+        "retrieved_contexts": [
+          ".. _tut-lists:\n\nLists\n-----\n\nPython knows a number of *compound* data types, used to group together other\nvalues.  The most versatile is the *list*, which can be written as a list of\ncomma-separated values (items) between square brackets.  Lists might contain\nitems of different types, but usually the items all have the same type. ::\n\n   >>> squares = [1, 4, 9, 16, 25]\n   >>> squares\n   [1, 4, 9, 16, 25]\n\nLike strings (and all other built-in :term:`sequence` types), lists can be\nindexed and sliced::\n\n   >>> squares[0]  # indexing returns the item\n   1\n   >>> squares[-1]\n   25\n   >>> squares[-3:]  # slicing returns a new list\n   [9, 16, 25]\n\nLists also support operations like concatenation::\n\n   >>> squares + [36, 49, 64, 81, 100]\n   [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]",
+          ">>> x, y, z = t\n\nThis is called, appropriately enough, *sequence unpacking* and works for any\nsequence on the right-hand side.  Sequence unpacking requires that there are as\nmany variables on the left side of the equals sign as there are elements in the\nsequence.  Note that multiple assignment is really just a combination of tuple\npacking and sequence unpacking.\n\n\n.. _tut-sets:\n\nSets\n====\n\nPython also includes a data type for *sets*.  A set is an unordered collection\nwith no duplicate elements.  Basic uses include membership testing and\neliminating duplicate entries.  Set objects also support mathematical operations\nlike union, intersection, difference, and symmetric difference.",
+          "A tuple consists of a number of values separated by commas, for instance::\n\n   >>> t = 12345, 54321, 'hello!'\n   >>> t[0]\n   12345\n   >>> t\n   (12345, 54321, 'hello!')\n   >>> # Tuples may be nested:\n   >>> u = t, (1, 2, 3, 4, 5)\n   >>> u\n   ((12345, 54321, 'hello!'), (1, 2, 3, 4, 5))\n   >>> # Tuples are immutable:\n   >>> t[0] = 88888\n   Traceback (most recent call last):\n     File \"<stdin>\", line 1, in <module>\n   TypeError: 'tuple' object does not support item assignment\n   >>> # but they can contain mutable objects:\n   >>> v = ([1, 2, 3], [3, 2, 1])\n   >>> v\n   ([1, 2, 3], [3, 2, 1])",
+          ":class:`list` only accepts one type argument, so a type checker would emit an\nerror on the ``y`` assignment above. Similarly,\n:class:`~collections.abc.Mapping` only accepts two type arguments: the first\nindicates the type of the keys, and the second indicates the type of the\nvalues.\n\nUnlike most other Python containers, however, it is common in idiomatic Python\ncode for tuples to have elements which are not all of the same type. For this\nreason, tuples are special-cased in Python's typing system. :class:`tuple`\naccepts *any number* of type arguments::\n\n   # OK: ``x`` is assigned to a tuple of length 1 where the sole element is an int\n   x: tuple[int] = (5,)\n\n   # OK: ``y`` is assigned to a tuple of length 2;\n   # element 1 is an int, element 2 is a str\n   y: tuple[int, str] = (5, \"foo\")",
+          ".. _tut-for:\n\n:keyword:`!for` Statements\n==========================\n\n.. index::\n   pair: statement; for\n\nThe :keyword:`for` statement in Python differs a bit from what you may be used\nto in C or Pascal.  Rather than always iterating over an arithmetic progression\nof numbers (like in Pascal), or giving the user the ability to define both the\niteration step and halting condition (as C), Python's :keyword:`!for` statement\niterates over the items of any sequence (a list or a string), in the order that\nthey appear in the sequence.  For example (no pun intended):\n\n.. One suggestion was to give a real C example here, but that may only serve to\n   confuse non-C programmers.\n\n::",
+          "squares = list(map(lambda x: x**2, range(10)))\n\nor, equivalently::\n\n   squares = [x**2 for x in range(10)]\n\nwhich is more concise and readable.\n\nA list comprehension consists of brackets containing an expression followed\nby a :keyword:`!for` clause, then zero or more :keyword:`!for` or :keyword:`!if`\nclauses.  The result will be a new list resulting from evaluating the expression\nin the context of the :keyword:`!for` and :keyword:`!if` clauses which follow it.\nFor example, this listcomp combines the elements of two lists if they are not\nequal::\n\n   >>> [(x, y) for x in [1,2,3] for y in [3,1,4] if x != y]\n   [(1, 3), (1, 4), (2, 3), (2, 1), (2, 4), (3, 1), (3, 4)]\n\nand it's equivalent to::"
+        ],
+        "retrieved_ids": [
+          "tutorial__introduction.rst:0019",
+          "tutorial__datastructures.rst:0023",
+          "tutorial__datastructures.rst:0019",
+          "library__typing.rst:0019",
+          "tutorial__controlflow.rst:0002",
+          "tutorial__datastructures.rst:0010"
+        ],
+        "agents": [
+          "research",
+          "code",
+          "summary"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../static/index.html'),'utf8');
+const source=html.split('// BEGIN CITATION AUDIT')[1].split('// END CITATION AUDIT')[0];
+const context=vm.createContext({});vm.runInContext(source,context);
+const available=new Set(['tutorial__errors.rst:0001','library__csv.rst:0006','web-research-1']);
+const check=text=>JSON.parse(JSON.stringify(context.auditCitations(text,available)));
+assert.deepEqual(check('Supported [tutorial__errors.rst:0001]'),{resolved:['tutorial__errors.rst:0001'],unknown:[]});
+assert.deepEqual(check('[library__csv.rst:0006, web-research-1]'),{resolved:['library__csv.rst:0006','web-research-1'],unknown:[]});
+assert.deepEqual(check('[worker-notes] [tutorial__errors.rst:9999]'),{resolved:[],unknown:['worker-notes','tutorial__errors.rst:9999']});
+assert.deepEqual(check('items[i] and [1, 2, 3]'),{resolved:[],unknown:[]});
+assert.deepEqual(check('[web-research-1] [web-research-1]'),{resolved:['web-research-1'],unknown:[]});
+console.log('Citation audit passed known, combined, unresolved, code-bracket and duplicate cases.');

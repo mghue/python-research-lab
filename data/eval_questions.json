@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q01",
+    "question": "How do try, except, else, and finally interact in Python?",
+    "reference": "Exceptions in a try suite are matched by except clauses. The else suite runs when the try suite raises no exception. A finally suite runs on leaving the statement, including exceptional exits.",
+    "reference_source": "tutorial__errors.rst"
+  },
+  {
+    "id": "q02",
+    "question": "What happens when a non-cancellation exception occurs inside an asyncio.TaskGroup?",
+    "reference": "The remaining tasks in the group are cancelled. The group waits for its tasks. Non-cancellation exceptions are grouped into an ExceptionGroup or BaseExceptionGroup; KeyboardInterrupt and SystemExit receive special handling.",
+    "reference_source": "library__asyncio-task.rst"
+  },
+  {
+    "id": "q03",
+    "question": "How should I bind external values in a sqlite3 query?",
+    "reference": "Use placeholders and pass values separately to execute rather than building a query with string formatting. SQLite supports question-mark placeholders and named placeholders.",
+    "reference_source": "library__sqlite3.rst"
+  },
+  {
+    "id": "q04",
+    "question": "Why does csv documentation recommend opening files with newline=\"\"?",
+    "reference": "The csv module performs its own newline handling. Opening with newline=\"\" avoids incorrect embedded-newline interpretation and extra carriage returns on platforms using CRLF.",
+    "reference_source": "library__csv.rst"
+  },
+  {
+    "id": "q05",
+    "question": "What does functools.lru_cache do, and which arguments can it cache?",
+    "reference": "It caches recent function calls up to a bounded size, using a dictionary. Arguments must be hashable. It exposes cache_info and cache_clear. It is not appropriate for impure functions or calls needing distinct mutable objects.",
+    "reference_source": "library__functools.rst"
+  },
+  {
+    "id": "q06",
+    "question": "What is the purpose of a Python virtual environment?",
+    "reference": "A virtual environment isolates a Python interpreter and a set of installed packages so applications can use different versions without conflicting with each other.",
+    "reference_source": "tutorial__venv.rst"
+  },
+  {
+    "id": "q07",
+    "question": "What does dataclasses.field(default_factory=list) solve?",
+    "reference": "A default factory is a zero-argument callable used when a default field value is needed. Using list creates a separate mutable list for each instance rather than sharing one list.",
+    "reference_source": "library__dataclasses.rst"
+  },
+  {
+    "id": "q08",
+    "question": "How does a contextlib.contextmanager generator manage cleanup?",
+    "reference": "The generator must yield exactly one value. Code before yield sets up the context. Code after yield performs cleanup. An exception in the with body is raised at the yield point, so cleanup can use try/finally.",
+    "reference_source": "library__contextlib.rst"
+  },
+  {
+    "id": "q09",
+    "question": "What do json.dumps and json.loads return?",
+    "reference": "dumps serializes a Python object to a JSON-formatted str. loads deserializes a JSON document from str, bytes, or bytearray to Python objects.",
+    "reference_source": "library__json.rst"
+  },
+  {
+    "id": "q10",
+    "question": "Compare Python threading and multiprocessing for CPU-bound work in the standard GIL build.",
+    "reference": "In the standard GIL build only one thread can execute Python bytecode at once. Multiprocessing uses separate processes and can use multiple processors. Threads are useful for I/O-bound work. Python 3.13 has an optional experimental free-threaded build.",
+    "reference_source": "library__threading.rst"
+  },
+  {
+    "id": "q11",
+    "question": "Write Python code using sqlite3 parameter placeholders for a name lookup.",
+    "reference": "Use a SELECT statement with a ? placeholder and pass the name as a one-element tuple to execute. Do not use string formatting to insert external values. Close the connection when finished.",
+    "reference_source": "library__sqlite3.rst"
+  },
+  {
+    "id": "q12",
+    "question": "Summarize how Python generators preserve state between iterations.",
+    "reference": "A function using yield returns a generator iterator. Calling next resumes execution until the next yield. Local variables and execution state are retained between resumptions. Exhaustion raises StopIteration.",
+    "reference_source": "tutorial__classes.rst"
+  }
+]

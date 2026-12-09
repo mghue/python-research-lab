@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Research Lab</title>
+<style>
+:root{color-scheme:light;--ink:#172b2a;--muted:#61736f;--line:#dce5df;--green:#245e4d;--paper:#f5f6f1;--white:#fff;--amber:#9e5a15}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,-apple-system,sans-serif}button,textarea{font:inherit}button{cursor:pointer}header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#fff}.brand{font-weight:750;letter-spacing:-.6px;font-size:19px}.mark{background:var(--green);color:white;padding:4px 9px;border-radius:7px;margin-right:10px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;color:var(--green)}.status{font-size:12px;color:var(--muted)}main{max-width:1380px;margin:auto;padding:44px 5%}h1{font-size:clamp(28px,4vw,43px);line-height:1.15;letter-spacing:-1.6px;margin:10px 0 14px}p{margin:0}.intro{max-width:700px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:24px;margin-top:30px}.card{background:var(--white);border:1px solid var(--line);border-radius:15px;overflow:hidden}.card-head{padding:17px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.card-head h2{font-size:14px;margin:0}.label{font:11px/1.5 ui-monospace,monospace;color:var(--muted)}.body{padding:22px}textarea{width:100%;resize:vertical;min-height:116px;padding:15px;border:1px solid #cbd8d0;background:#fafcf9;border-radius:9px;color:var(--ink)}textarea:focus{outline:2px solid #7caa93;outline-offset:2px}.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px}.primary{background:var(--green);color:white;border:0;border-radius:7px;padding:10px 18px;font-weight:650}.secondary{background:white;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:9px 12px}button:disabled{opacity:.5;cursor:wait}.examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.examples button{font-size:12px;padding:6px 10px;background:white;color:var(--green);border:1px solid var(--line);border-radius:20px}.answer{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 ui-monospace,SFMono-Regular,monospace;min-height:150px;margin:0}.answer:empty:before{content:'Ask a question to begin. The answer will stream here, with source identifiers you can inspect below.';color:#81908a;font:14px/1.8 system-ui}.response-head{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.response-head strong{font-size:13px}#activity{font-size:12px;color:var(--green)}.route{padding:12px;background:#eff5f0;border-radius:8px;margin-bottom:10px;font-size:12px}.route b{display:block}.route p{color:var(--muted);margin-top:4px}.trace{max-height:410px;overflow:auto;padding:0 18px 15px}.trace details{border-bottom:1px solid var(--line);padding:10px 0}.trace summary{cursor:pointer;font-size:12px}.trace pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:var(--muted)}.badge{font-size:10px;background:#edf3ef;padding:3px 6px;border-radius:4px;color:var(--green);margin-right:5px}.trace .worker_error,.trace .worker_warning{color:var(--amber)}.right{display:flex;flex-direction:column;gap:18px}.routes{padding:16px 18px}.empty{font-size:13px;color:#81908a;padding:16px 0}.sources{display:grid;gap:10px}.sources details{padding:12px;background:#f6f8f4;border:1px solid var(--line);border-radius:8px;font-size:12px}.sources summary{cursor:pointer;overflow-wrap:anywhere}.sources a{display:inline-block;color:var(--green);margin-top:7px}.excerpt{white-space:pre-wrap;font:12px/1.6 ui-monospace,monospace;max-height:200px;overflow:auto;color:var(--muted)}.metrics{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:11px}#error{margin-top:12px;color:#92451d;font-size:13px}footer{font-size:11px;color:var(--muted);margin-top:28px}a{color:var(--green)}@media(max-width:850px){main{padding:25px 5%}.layout{grid-template-columns:1fr}header{gap:15px}.status{max-width:150px;text-align:right}.actions{align-items:stretch;flex-direction:column}.actions>div{display:flex;gap:8px}.actions>div button{flex:1}.label{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark">Py</span>Research Lab</div><div id="service" class="status" role="status">Checking service…</div></header>
+<main>
+<div class="eyebrow">Documentation • Code • Current knowledge</div>
+<h1>Understand Python.<br>Follow the evidence.</h1>
+<p class="intro">Explore a versioned Python corpus with specialized research, code, and summary agents. See their sources, provider choices, and handoffs as they work.</p>
+<div class="layout">
+<section class="card"><div class="card-head"><h2>Ask the lab</h2><span class="label">ONE QUESTION / ONE RUN</span></div><div class="body">
+<form id="form"><label for="query" class="label">YOUR QUESTION</label><textarea id="query" required maxlength="12000" placeholder="How does asyncio.TaskGroup handle a failing task?"></textarea><div class="actions"><span class="label">Paste Python inside ```python fences.</span><div><button id="reset" class="secondary" type="button">Reset</button> <button id="submit" class="primary" type="submit">Ask question ↗</button></div></div></form>
+<div class="examples"><button type="button" data-query="How does asyncio.TaskGroup handle a failing task?">Explore docs</button><button type="button" data-query="Write Python code using sqlite3 parameter placeholders and explain SQL injection risks.">Review code</button><button type="button" data-query="Compare Python threading and multiprocessing for CPU-bound work.">Compare approaches</button><button type="button" data-query="Summarize the latest Python release changes using official sources, and distinguish them from Python 3.13.0.">Check current releases</button></div>
+<div id="error" role="alert"></div><div class="response-head"><strong>Response</strong><span id="activity" role="status">Ready</span></div><pre id="answer" class="answer" aria-label="Streaming answer"></pre><div id="metrics" class="metrics"></div>
+</div></section>
+<aside class="right"><section class="card"><div class="card-head"><h2>Provider decisions</h2><span class="label">LIVE ROUTING</span></div><div id="routes" class="routes"><p class="empty">Routing decisions appear during a run.</p></div></section><section class="card"><div class="card-head"><h2>Agent trace</h2><span id="trace-count" class="label">0 EVENTS</span></div><div id="trace" class="trace"><p class="empty">Open an event to inspect its state.</p></div></section></aside>
+<section class="card"><div class="card-head"><h2>Retrieved evidence</h2><span class="label">CITATIONS & SOURCE CHUNKS</span></div><div class="body sources" id="sources"><p class="empty">Source chunks will appear here. Citation identifiers in the answer match these cards.</p></div></section>
+</div>
+<footer>Static corpus: CPython v3.13.0 · Live evidence: Vertex website search via shared MCP · Generation: Cloudflare + NVIDIA Free tiers · Each question is independent; no conversation memory.</footer>
+</main>
+<script>
+// BEGIN SSE PARSER
+class SSEParser {
+  constructor(onEvent) { this.buffer=''; this.onEvent=onEvent; }
+  feed(text, final=false) {
+    this.buffer+=text;
+    // A trailing CR may be half of a CRLF split between network reads.
+    if (!final && this.buffer.endsWith('\r')) { this.trailingCR=true; } else { this.trailingCR=false; }
+    let parseable=this.trailingCR ? this.buffer.slice(0,-1) : this.buffer;
+    parseable=parseable.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+    let boundary;
+    while ((boundary=parseable.indexOf('\n\n'))>=0) {
+      this.frame(parseable.slice(0,boundary)); parseable=parseable.slice(boundary+2);
+    }
+    if (final && parseable.trim()) this.frame(parseable);
+    this.buffer=final ? '' : parseable+(this.trailingCR ? '\r' : '');
+  }
+  frame(frame) {
+    let name='message', data=[];
+    for (const line of frame.split('\n')) {
+      if (line.startsWith(':')) continue;
+      const split=line.indexOf(':');
+      const field=split<0?line:line.slice(0,split);
+      let value=split<0?'':line.slice(split+1); if(value.startsWith(' ')) value=value.slice(1);
+      if(field==='event')name=value; if(field==='data')data.push(value);
+    }
+    if(data.length)this.onEvent(name,JSON.parse(data.join('\n')));
+  }
+}
+// END SSE PARSER
+const $=id=>document.getElementById(id);
+let busy=false, controller=null, eventCount=0, traceData=[], sourceIDs=new Set();
+function clearRun(){for(const id of ['answer','routes','trace','sources','metrics','error'])$(id).replaceChildren();eventCount=0;traceData=[];sourceIDs.clear();$('trace-count').textContent='0 EVENTS';$('activity').textContent='Ready';}
+function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
+// BEGIN CITATION AUDIT
+function auditCitations(text, available) {
+  const labels=[];
+  for (const match of text.matchAll(/\[([^\[\]\n]+)\]/g)) {
+    labels.push(...(match[1].match(/(?:tutorial|library)__[A-Za-z0-9_.-]+:\d+|web-[a-z]+-\d+|worker[-_]notes/g)||[]));
+  }
+  const unique=[...new Set(labels)];
+  return {resolved:unique.filter(id=>available.has(id)), unknown:unique.filter(id=>!available.has(id))};
+}
+// END CITATION AUDIT
+function renderEvent(event,data){
+  if(event==='token'){$('answer').append(document.createTextNode(data.text));$('activity').textContent='Writing…';}
+  if(event==='trace'){
+    traceData.push(data);eventCount++;$('trace-count').textContent=eventCount+' EVENTS';
+    const details=document.createElement('details'), summary=document.createElement('summary'), badge=document.createElement('span'), pre=document.createElement('pre');
+    badge.className='badge '+data.kind;badge.textContent=data.kind;summary.append(badge,document.createTextNode(data.agent||''));pre.textContent=JSON.stringify(data,null,2);details.append(summary,pre);$('trace').append(details);
+    if(data.kind==='agent_route')$('activity').textContent='Working: '+data.next;
+    if(data.kind==='quota_wait')$('activity').textContent='Waiting for free quota ('+data.seconds+'s)…';
+    if(data.kind==='quota_exhausted')$('error').textContent=data.message;
+    if(data.kind==='llm_route'){const box=document.createElement('div'),head=document.createElement('b'),p=document.createElement('p');box.className='route';head.textContent=data.agent+' → '+data.provider+' / '+data.model;p.textContent=data.reason;box.append(head,p);$('routes').append(box);}
+    if(['worker_error','worker_warning'].includes(data.kind))$('error').textContent='A worker or evidence source was unavailable. See the trace; any answer may have limited coverage.';
+  }
+  if(event==='citation'){
+    sourceIDs.add(data.id);
+    const box=document.createElement('details'), summary=document.createElement('summary'), pre=document.createElement('pre'), url=safeURL(data.url);summary.textContent='['+data.id+'] '+data.source;pre.className='excerpt';pre.textContent=data.text;box.append(summary);
+    if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open original source ↗';box.append(a)}box.append(pre);$('sources').append(box);
+  }
+  if(event==='error'){$('error').textContent=data.message||'Request failed';$('activity').textContent='Failed';}
+  if(event==='done'){
+    $('activity').textContent=data.status==='ok'?'Complete':data.status==='degraded'?'Complete with limitations':'Failed';
+    if(data.status==='ok' && sourceIDs.size && $('answer').textContent.trim()){
+      const audit=auditCitations($('answer').textContent,sourceIDs);
+      if(audit.unknown.length || !audit.resolved.length){
+        $('activity').textContent='Complete — review citations';
+        const warning=audit.unknown.length?'Unresolved source labels: '+audit.unknown.join(', ')+'.':'No retrieved source identifiers were cited inline.';
+        $('error').textContent=warning+' Check the source cards before relying on this answer.';
+      }
+    }
+    const m=data.metrics;if(m){for(const [label,value] of [['First token',m.ttft_ms],['Retrieval',m.retrieval_ms],['Generation',m.llm_ms],['Total',m.total_ms]])if(value!=null){const s=document.createElement('span');s.textContent=label+': '+(value/1000).toFixed(2)+'s';$('metrics').append(s)}}
+  }
+}
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy||!$('query').value.trim())return;busy=true;clearRun();controller=new AbortController();$('submit').disabled=true;$('reset').textContent='Stop';$('activity').textContent='Connecting…';let done=false;
+  try{
+    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('query').value}),signal:controller.signal});
+    if(!response.ok){const error=await response.json();throw new Error(typeof error.detail==='string'?error.detail:'Request rejected ('+response.status+')')}
+    const reader=response.body.getReader(), decoder=new TextDecoder(), parser=new SSEParser((name,data)=>{if(name==='done')done=true;renderEvent(name,data)});
+    while(true){const {value,done:ended}=await reader.read();if(ended)break;parser.feed(decoder.decode(value,{stream:true}));}parser.feed(decoder.decode(),true);
+    if(!done)throw new Error('The stream closed before completion. Please retry.');
+  }catch(error){$('error').textContent=error.name==='AbortError'?'Request stopped.':error.message;$('activity').textContent=error.name==='AbortError'?'Stopped':'Failed';}
+  finally{busy=false;$('submit').disabled=false;$('reset').textContent='Reset';controller=null;}
+});
+$('reset').addEventListener('click',()=>{if(controller){controller.abort();return}clearRun();$('query').value='';$('query').focus()});
+document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{if(!busy){$('query').value=b.dataset.query;$('query').focus()}}));
+fetch('/readyz').then(r=>r.json()).then(s=>{$('service').textContent=s.ready?'● Service configured':'○ Setup needed: credentials / index'}).catch(()=>{$('service').textContent='○ Service unavailable'});
+</script>
+</body>
+</html>

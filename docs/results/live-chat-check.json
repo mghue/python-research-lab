@@ -1,0 +1,3997 @@
+{
+  "checked_at_utc": "2026-10-27T02:29:51.407122+00:00",
+  "authentication": "standard application using explicit local gcloud fallback",
+  "rows": [
+    {
+      "query": "How do try, except, else, and finally interact in Python? Give a short example.",
+      "status": "ok",
+      "cited_ids": [
+        "tutorial__errors.rst:0014",
+        "tutorial__errors.rst:0025",
+        "tutorial__errors.rst:0025",
+        "tutorial__errors.rst:0014",
+        "tutorial__errors.rst:0014",
+        "tutorial__errors.rst:0025"
+      ],
+      "unmatched_ids": [],
+      "events": [
+        {
+          "event": "trace",
+          "data": {
+            "kind": "agent_route",
+            "agent": "supervisor",
+            "next": "research",
+            "pending": [
+              "research"
+            ],
+            "completed": [],
+            "features": {
+              "live": false,
+              "code": false,
+              "synthesis": false,
+              "long": false
+            },
+            "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__errors.rst:0014",
+            "source": "tutorial__errors.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/errors.rst",
+            "text": "for arg in sys.argv[1:]:\n       try:\n           f = open(arg, 'r')\n       except OSError:\n           print('cannot open', arg)\n       else:\n           print(arg, 'has', len(f.readlines()), 'lines')\n           f.close()\n\nThe use of the :keyword:`!else` clause is better than adding additional code to\nthe :keyword:`try` clause because it avoids accidentally catching an exception\nthat wasn't raised by the code being protected by the :keyword:`!try` ...\n:keyword:`!except` statement.\n\nException handlers do not handle only exceptions that occur immediately in the\n*try clause*, but also those that occur inside functions that are called (even\nindirectly) in the *try clause*. For example::",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__errors.rst:0025",
+            "source": "tutorial__errors.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/errors.rst",
+            "text": "* If the :keyword:`!try` statement reaches a :keyword:`break`,\n  :keyword:`continue` or :keyword:`return` statement, the\n  :keyword:`!finally` clause will execute just prior to the\n  :keyword:`!break`, :keyword:`!continue` or :keyword:`!return`\n  statement's execution.\n\n* If a :keyword:`!finally` clause includes a :keyword:`!return`\n  statement, the returned value will be the one from the\n  :keyword:`!finally` clause's :keyword:`!return` statement, not the\n  value from the :keyword:`!try` clause's :keyword:`!return`\n  statement.\n\nFor example::\n\n   >>> def bool_return():\n   ...     try:\n   ...         return True\n   ...     finally:\n   ...         return False\n   ...\n   >>> bool_return()\n   False\n\nA more complicated example::",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__errors.rst:0013",
+            "source": "tutorial__errors.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/errors.rst",
+            "text": "The most common pattern for handling :exc:`Exception` is to print or log\nthe exception and then re-raise it (allowing a caller to handle the\nexception as well)::\n\n   import sys\n\n   try:\n       f = open('myfile.txt')\n       s = f.readline()\n       i = int(s.strip())\n   except OSError as err:\n       print(\"OS error:\", err)\n   except ValueError:\n       print(\"Could not convert data to an integer.\")\n   except Exception as err:\n       print(f\"Unexpected {err=}, {type(err)=}\")\n       raise\n\nThe :keyword:`try` ... :keyword:`except` statement has an optional *else\nclause*, which, when present, must follow all *except clauses*.  It is useful\nfor code that must be executed if the *try clause* does not raise an exception.\nFor example::",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__controlflow.rst:0031",
+            "source": "tutorial__controlflow.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/controlflow.rst",
+            "text": "This example, as usual, demonstrates some new Python features:\n\n* The :keyword:`return` statement returns with a value from a function.\n  :keyword:`!return` without an expression argument returns ``None``. Falling off\n  the end of a function also returns ``None``.",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__errors.rst:0023",
+            "source": "tutorial__errors.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/errors.rst",
+            "text": ">>> try:\n   ...     raise KeyboardInterrupt\n   ... finally:\n   ...     print('Goodbye, world!')\n   ...\n   Goodbye, world!\n   Traceback (most recent call last):\n     File \"<stdin>\", line 2, in <module>\n       raise KeyboardInterrupt\n   KeyboardInterrupt\n\nIf a :keyword:`finally` clause is present, the :keyword:`!finally`\nclause will execute as the last task before the :keyword:`try`\nstatement completes. The :keyword:`!finally` clause runs whether or\nnot the :keyword:`!try` statement produces an exception. The following\npoints discuss more complex cases when an exception occurs:",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__errors.rst:0008",
+            "source": "tutorial__errors.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/errors.rst",
+            "text": "* If an exception occurs which does not match the exception named in the *except\n  clause*, it is passed on to outer :keyword:`try` statements; if no handler is\n  found, it is an *unhandled exception* and execution stops with an error message.\n\nA :keyword:`try` statement may have more than one *except clause*, to specify\nhandlers for different exceptions.  At most one handler will be executed.\nHandlers only handle exceptions that occur in the corresponding *try clause*,\nnot in other handlers of the same :keyword:`!try` statement.  An *except clause*\nmay name multiple exceptions as a parenthesized tuple, for example::\n\n   ... except (RuntimeError, TypeError, NameError):\n   ...     pass",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "rag_retrieval",
+            "agent": "research",
+            "ids": [
+              "tutorial__errors.rst:0014",
+              "tutorial__errors.rst:0025",
+              "tutorial__errors.rst:0013",
+              "tutorial__controlflow.rst:0031",
+              "tutorial__errors.rst:0023",
+              "tutorial__errors.rst:0008"
+            ],
+            "k": 6,
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_route",
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4008; no capability threshold crossed",
+            "account_tier": "free",
+            "fallback": "disabled",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_usage",
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 2684.69,
+            "input_tokens": 2244,
+            "output_tokens": 884,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "agent_route",
+            "agent": "supervisor",
+            "next": "synthesis",
+            "pending": [],
+            "completed": [
+              "research"
+            ],
+            "features": {
+              "live": false,
+              "code": false,
+              "synthesis": false,
+              "long": false
+            },
+            "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_route",
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=False, long=False, evidence_chars=6197",
+            "account_tier": "free",
+            "fallback": "disabled",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "In",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " Python",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "try",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " protects",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " a",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " block",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " of",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " code",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "except",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " handles",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " raised",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " exceptions",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "else",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " runs",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " only if no exception occurs in",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "try",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`,",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " and",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "finally",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " runs",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " un",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "cond",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "itionally",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " after",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "try",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "/`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "except",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "/`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "else",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`,",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " even",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " on",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "break",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`,",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "continue",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`,",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " or",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "return",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`.\n\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "The",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "else",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " clause",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " is",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " placed",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " after",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " all",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "except",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " clauses",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " and",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " contains",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " code",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " that",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " must",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " execute",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " if",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "try",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " clause",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " completes",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " without",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " raising",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " an",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " exception",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "t",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "utorial",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "__",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "errors",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".r",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "st",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "1",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "4",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "].",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " The",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "finally",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " clause",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " executes",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " as",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " last",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " task",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " before",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "try",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " statement",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " completes",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " regardless",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " of",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " whether",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " an",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " exception",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " occurred",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " and",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " will",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " execute",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " even",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " if",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " a",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "return",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`,",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "break",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`,",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " or",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "continue",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " is",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " encountered",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " in",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "try",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " block",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "t",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "utorial",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "__",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "errors",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".r",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "st",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "5",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "].",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " If",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "finally",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " contains",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " a",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "return",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " statement",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " its",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " returned",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " value",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " overrides",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " any",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "return",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " from",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "try",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " clause",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [tutorial__errors",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".r",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "st",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "5",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "].\n\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "Example",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " demonstrating",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " interaction",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":\n\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "```",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "python",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "try",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "   ",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " f",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " =",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " open",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "('",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "file",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".txt",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "',",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " '",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "r",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "')\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "except",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " OS",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "Error",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "   ",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " print",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "('",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "cannot",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " open",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "')\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "else",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "   ",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " print",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "('",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "opened",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " successfully",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "')\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "finally",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "   ",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " print",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "('",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "clean",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "up",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "')\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "```\n\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "If",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " file",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " opens",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "else",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " prints",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " success",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " message",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " and",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "finally",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " runs",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " cleanup",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " If",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " file",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " fails",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " to",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " open",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "except",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " runs",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " and",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " `",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "finally",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "`",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " still",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " runs",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " cleanup",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "t",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "utorial",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "__",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "errors",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".r",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "st",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "1",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "4",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "].\n\n",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "[t",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "utorial",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "__",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "errors",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".r",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "st",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "1",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "4",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "]",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "t",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "utorial",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "__",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "errors",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".r",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "st",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "5",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "]",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_usage",
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "ms": 4117.64,
+            "input_tokens": 1710,
+            "output_tokens": 329,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback",
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        },
+        {
+          "event": "done",
+          "data": {
+            "status": "ok",
+            "answer": "In Python, `try` protects a block of code, `except` handles raised exceptions, `else` runs only if no exception occurs in `try`, and `finally` runs unconditionally after `try`/`except`/`else`, even on `break`, `continue`, or `return`.\n\nThe `else` clause is placed after all `except` clauses and contains code that must execute if the `try` clause completes without raising an exception [tutorial__errors.rst:0014]. The `finally` clause executes as the last task before the `try` statement completes, regardless of whether an exception occurred, and will execute even if a `return`, `break`, or `continue` is encountered in the `try` block [tutorial__errors.rst:0025]. If `finally` contains a `return` statement, its returned value overrides any `return` from the `try` clause [tutorial__errors.rst:0025].\n\nExample demonstrating the interaction:\n\n```python\ntry:\n    f = open('file.txt', 'r')\nexcept OSError:\n    print('cannot open')\nelse:\n    print('opened successfully')\nfinally:\n    print('cleanup')\n```\n\nIf the file opens, `else` prints the success message and `finally` runs cleanup. If the file fails to open, `except` runs and `finally` still runs cleanup [tutorial__errors.rst:0014].\n\n[tutorial__errors.rst:0014] [tutorial__errors.rst:0025]",
+            "metrics": {
+              "retrieval_ms": 142.69725000485778,
+              "mcp_ms": 0.0,
+              "llm_ms": 6802.332290972117,
+              "calls": [
+                {
+                  "agent": "research",
+                  "provider": "cloudflare",
+                  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+                  "ms": 2684.69,
+                  "input_tokens": 2244,
+                  "output_tokens": 884,
+                  "estimated_usd": 0.0,
+                  "account_tier": "free",
+                  "usage_available": true,
+                  "succeeded": true,
+                  "cost_basis": "operator-confirmed free plan, no paid fallback"
+                },
+                {
+                  "agent": "synthesis",
+                  "provider": "nvidia",
+                  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                  "ms": 4117.64,
+                  "input_tokens": 1710,
+                  "output_tokens": 329,
+                  "estimated_usd": 0.0,
+                  "account_tier": "free",
+                  "usage_available": true,
+                  "succeeded": true,
+                  "cost_basis": "operator-confirmed free plan, no paid fallback"
+                }
+              ],
+              "ttft_ms": 3354.51,
+              "quota_wait_ms": 0.0,
+              "total_ms": 6957.81,
+              "estimated_generation_usd": 0.0,
+              "generation_cost_complete": true
+            },
+            "failures": [],
+            "retrieved_ids": [
+              "tutorial__errors.rst:0014",
+              "tutorial__errors.rst:0025",
+              "tutorial__errors.rst:0013",
+              "tutorial__controlflow.rst:0031",
+              "tutorial__errors.rst:0023",
+              "tutorial__errors.rst:0008"
+            ],
+            "agents": [
+              "research"
+            ],
+            "request_id": "9b2bc3c6-1c3c-4e22-98ad-ceb6d2ed7800"
+          }
+        }
+      ]
+    },
+    {
+      "query": "Summarize the latest Python release using official sources.",
+      "status": "ok",
+      "cited_ids": [
+        "web-research-1",
+        "web-research-1",
+        "web-research-2",
+        "web-research-3",
+        "web-research-4"
+      ],
+      "unmatched_ids": [],
+      "events": [
+        {
+          "event": "trace",
+          "data": {
+            "kind": "agent_route",
+            "agent": "supervisor",
+            "next": "research",
+            "pending": [
+              "research",
+              "summary"
+            ],
+            "completed": [],
+            "features": {
+              "live": true,
+              "code": false,
+              "synthesis": true,
+              "long": false
+            },
+            "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__whatnow.rst:0002",
+            "source": "tutorial__whatnow.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/whatnow.rst",
+            "text": "* :ref:`installing-index` explains how to install additional modules written\n  by other Python users.\n\n* :ref:`reference-index`: A detailed explanation of Python's syntax and\n  semantics.  It's heavy reading, but is useful as a complete guide to the\n  language itself.\n\nMore Python resources:\n\n* https://www.python.org:  The major Python web site.  It contains code,\n  documentation, and pointers to Python-related pages around the web.\n\n* https://docs.python.org:  Fast access to Python's  documentation.\n\n* https://pypi.org: The Python Package Index, previously also nicknamed\n  the Cheese Shop [#]_, is an index of user-created Python modules that are available\n  for download.  Once you begin releasing code, you can register it here so that\n  others can find it.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__venv.rst:0009",
+            "source": "tutorial__venv.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/venv.rst",
+            "text": "``python -m pip show`` will display information about a particular package:\n\n.. code-block:: bash\n\n  (tutorial-env) $ python -m pip show requests\n  ---\n  Metadata-Version: 2.0\n  Name: requests\n  Version: 2.7.0\n  Summary: Python HTTP for Humans.\n  Home-page: http://python-requests.org\n  Author: Kenneth Reitz\n  Author-email: me@kennethreitz.com\n  License: Apache 2.0\n  Location: /Users/akuchling/envs/tutorial-env/lib/python3.4/site-packages\n  Requires:\n\n``python -m pip list`` will display all of the packages installed in\nthe virtual environment:\n\n.. code-block:: bash\n\n  (tutorial-env) $ python -m pip list\n  novas (3.1.1.3)\n  numpy (1.9.2)\n  pip (7.0.3)\n  requests (2.7.0)\n  setuptools (16.0)",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__venv.rst:0012",
+            "source": "tutorial__venv.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/venv.rst",
+            "text": ".. _Python Packaging User Guide: https://packaging.python.org/en/latest/tutorials/packaging-projects/",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__controlflow.rst:0063",
+            "source": "tutorial__controlflow.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/controlflow.rst",
+            "text": ".. sectionauthor:: Georg Brandl <georg@python.org>\n.. index:: pair: coding; style\n\nNow that you are about to write longer, more complex pieces of Python, it is a\ngood time to talk about *coding style*.  Most languages can be written (or more\nconcise, *formatted*) in different styles; some are more readable than others.\nMaking it easy for others to read your code is always a good idea, and adopting\na nice coding style helps tremendously for that.\n\nFor Python, :pep:`8` has emerged as the style guide that most projects adhere to;\nit promotes a very readable and eye-pleasing coding style.  Every Python\ndeveloper should read it at some point; here are the most important points\nextracted for you:\n\n* Use 4-space indentation, and no tabs.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "library__venv.rst:0008",
+            "source": "library__venv.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/library/venv.rst",
+            "text": "--upgrade             Upgrade the environment directory to use this\n                           version of Python, assuming Python has been\n                           upgraded in-place.\n     --without-pip         Skips installing or upgrading pip in the virtual\n                           environment (pip is bootstrapped by default)\n     --prompt PROMPT       Provides an alternative prompt prefix for this\n                           environment.\n     --upgrade-deps        Upgrade core dependencies (pip) to the latest\n                           version in PyPI\n     --without-scm-ignore-files\n                           Skips adding SCM ignore files to the environment\n                           directory (Git is supported by default).",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "tutorial__venv.rst:0007",
+            "source": "tutorial__venv.rst",
+            "url": "https://github.com/python/cpython/blob/v3.13.0/Doc/tutorial/venv.rst",
+            "text": ".. code-block:: bash\n\n  (tutorial-env) $ python -m pip install requests==2.6.0\n  Collecting requests==2.6.0\n    Using cached requests-2.6.0-py2.py3-none-any.whl\n  Installing collected packages: requests\n  Successfully installed requests-2.6.0\n\nIf you re-run this command, ``pip`` will notice that the requested\nversion is already installed and do nothing.  You can supply a\ndifferent version number to get that version, or you can run ``python\n-m pip install --upgrade`` to upgrade the package to the latest version:\n\n.. code-block:: bash",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "rag_retrieval",
+            "agent": "research",
+            "ids": [
+              "tutorial__whatnow.rst:0002",
+              "tutorial__venv.rst:0009",
+              "tutorial__venv.rst:0012",
+              "tutorial__controlflow.rst:0063",
+              "library__venv.rst:0008",
+              "tutorial__venv.rst:0007"
+            ],
+            "k": 6,
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "mcp_tool_call",
+            "agent": "research",
+            "server": "python-live-search",
+            "tool": "search_current_python",
+            "query": "Summarize the latest Python release using official sources.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "mcp_tool_result",
+            "agent": "research",
+            "count": 4,
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "web-research-1",
+            "source": "What's new in Python 3.15",
+            "url": "https://docs.python.org/3/whatsnew/3.15.html",
+            "text": "Summary \u2013 Release highlights\u00b6. Python 3.15 is the latest stable release of ... The official macOS binaries now install free-threading support by default\u00a0...",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "web-research-2",
+            "source": "What's New In Python 3.13",
+            "url": "https://docs.python.org/3/whatsnew/3.13.html",
+            "text": "Pre-built binaries marked as free-threaded can be installed as part of the official Windows and macOS installers, or CPython can be built from source with the\u00a0...",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "web-research-3",
+            "source": "What's new in Python 3.14",
+            "url": "https://docs.python.org/3/whatsnew/3.14.html",
+            "text": "Python 3.14 was released on 7 October 2025. For full details, see the changelog. See also. PEP 745 \u2013 Python 3.14 release schedule. Summary \u2013 Release\u00a0...",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "web-research-4",
+            "source": "What's New In Python 3.12",
+            "url": "https://docs.python.org/3/whatsnew/3.12.html",
+            "text": "Python 3.12 was released on October 2, 2023. For full details, see the changelog. See also. PEP 693 \u2013 Python 3.12 Release Schedule. Summary \u2013 Release\u00a0...",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_route",
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=research, evidence_chars=4564; no capability threshold crossed",
+            "account_tier": "free",
+            "fallback": "disabled",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_usage",
+            "agent": "research",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 2141.61,
+            "input_tokens": 2556,
+            "output_tokens": 812,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "agent_route",
+            "agent": "supervisor",
+            "next": "summary",
+            "pending": [
+              "summary"
+            ],
+            "completed": [
+              "research"
+            ],
+            "features": {
+              "live": true,
+              "code": false,
+              "synthesis": true,
+              "long": false
+            },
+            "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "mcp_tool_call",
+            "agent": "summary",
+            "server": "python-live-search",
+            "tool": "search_current_python",
+            "query": "Verify official Python documentation and release notes for: Summarize the latest Python release using official sources.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "mcp_tool_result",
+            "agent": "summary",
+            "count": 4,
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "web-summary-1",
+            "source": "What's New In Python 3.13",
+            "url": "https://docs.python.org/3/whatsnew/3.13.html",
+            "text": "Editors, Adam Turner and Thomas Wouters,. This article explains the new features in Python 3.13, compared to 3.12. Python 3.13 was released on October 7,\u00a0...",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "web-summary-2",
+            "source": "What's new in Python 3.14",
+            "url": "https://docs.python.org/3/whatsnew/3.14.html",
+            "text": "Editors, Adam Turner and Hugo van Kemenade,. This article explains the new features in Python 3.14, compared to 3.13. Python 3.14 was released on 7 October\u00a0...",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "web-summary-3",
+            "source": "What's New In Python 3.10",
+            "url": "https://docs.python.org/3/whatsnew/3.10.html",
+            "text": "For full details, see the changelog. Summary \u2013 Release highlights\u00b6. New syntax features: PEP 634, Structural Pattern Matching: Specification.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "citation",
+          "data": {
+            "id": "web-summary-4",
+            "source": "What's New In Python 3.12",
+            "url": "https://docs.python.org/3/whatsnew/3.12.html",
+            "text": "... Summary \u2013 Release hi ... The 'u' format code ( wchar_t ) has been deprecated in documentation since Python 3.3 and at runtime since Python 3.13.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "source_outline",
+            "agent": "summary",
+            "result": "[{'source': 'tutorial__whatnow.rst', 'headings': []}, {'source': 'tutorial__venv.rst', 'headings': ['Introduction', 'Creating Virtual Environments', 'Managing Packages with pip']}, {'source': 'tutorial__controlflow.rst', 'headings': [':keyword:`!if` Statements', ':keyword:`!for` Statements', 'The :func:`range` Function', ':keyword:`!break` and :keyword:`!continue` Statements', ':keyword:`!else` Clauses on Loops', ':keyword:`!pass` Statements', ':keyword:`!match` Statements', 'Defining Functions', 'More on Defining Functions', 'Default Argument Values', 'Keyword Arguments', \"It's really very, VERY runny, sir.\", 'Special parameters', 'Positional-or-Keyword Arguments', 'Positional-Only Parameters', 'Keyword-Only Arguments', 'Function Examples', 'Recap', 'Arbitrary Argument Lists', 'Unpacking Argument Lists', 'Lambda Expressions', 'Documentation Strings', 'Function Annotations', 'Intermezzo: Coding Style']}, {'source': 'library__venv.rst', 'headings': [':mod:`!venv` --- Creation of virtual environments', 'Creating virtual environments', 'How venvs work', 'An example of extending ``EnvBuilder``']}]",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_route",
+            "agent": "summary",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "reason": "Quota/capability: compact Llama model for bounded lookup on Cloudflare Free; role=summary, evidence_chars=8006; no capability threshold crossed",
+            "account_tier": "free",
+            "fallback": "disabled",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_usage",
+            "agent": "summary",
+            "provider": "cloudflare",
+            "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+            "ms": 2648.79,
+            "input_tokens": 4346,
+            "output_tokens": 784,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "agent_route",
+            "agent": "supervisor",
+            "next": "synthesis",
+            "pending": [],
+            "completed": [
+              "research",
+              "summary"
+            ],
+            "features": {
+              "live": true,
+              "code": false,
+              "synthesis": true,
+              "long": false
+            },
+            "reason": "Retrieve first; code intent selects AST worker; synthesis/live intent selects summary verifier; completed/failed workers are not repeated.",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_route",
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "reason": "Capability: NVIDIA Nemotron for code analysis or final evidence/citation synthesis, a long query, or >10000 evidence characters; role=synthesis, code=False, synthesis=True, long=False, evidence_chars=8654",
+            "account_tier": "free",
+            "fallback": "disabled",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "**",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "Latest",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " stable",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " release",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":**",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " Python",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "3",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "1",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "5",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "web",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-res",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "earch",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "1",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "]",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "  ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "\n",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " Official",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " mac",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "OS",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " bin",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "aries",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " now",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " install",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " free",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-th",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "reading",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " support",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " by",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " default",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "web",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-res",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "earch",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "1",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "]",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "  ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "\n",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " Pre",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-built",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " bin",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "aries",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " marked",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " as",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " free",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-thread",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "ed",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " can",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " be",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " installed",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " as",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " part",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " of",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " official",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " Windows",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " and",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " mac",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "OS",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " install",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "ers",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " or",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " CP",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "ython",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " can",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " be",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " built",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " from",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " source",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " with",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " the",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " free",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-th",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "reading",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " option",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "web",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-res",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "earch",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "]",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "  ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "\n\n",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "**",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "Previous",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " stable",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " releases",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ":**",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "  ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "\n",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " Python",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "3",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "1",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "4",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " was",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " released",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " on",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "7",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " October",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "5",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "web",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-res",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "earch",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "3",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "]",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "  ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "\n",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " Python",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "3",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ".",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "1",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " was",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " released",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " on",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " October",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": ",",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " ",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "0",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "2",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "3",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": " [",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "web",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-res",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "earch",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "-",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "4",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "token",
+          "data": {
+            "text": "]",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "trace",
+          "data": {
+            "kind": "llm_usage",
+            "agent": "synthesis",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "ms": 2171.57,
+            "input_tokens": 2516,
+            "output_tokens": 152,
+            "estimated_usd": 0.0,
+            "account_tier": "free",
+            "usage_available": true,
+            "succeeded": true,
+            "cost_basis": "operator-confirmed free plan, no paid fallback",
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        },
+        {
+          "event": "done",
+          "data": {
+            "status": "ok",
+            "answer": "**Latest stable release:** Python 3.15 [web-research-1]  \n- Official macOS binaries now install free-threading support by default [web-research-1]  \n- Pre-built binaries marked as free-threaded can be installed as part of the official Windows and macOS installers, or CPython can be built from source with the free-threading option [web-research-2]  \n\n**Previous stable releases:**  \n- Python 3.14 was released on 7 October 2025 [web-research-3]  \n- Python 3.12 was released on October 2, 2023 [web-research-4]",
+            "metrics": {
+              "retrieval_ms": 72.67949997913092,
+              "mcp_ms": 11390.611207985785,
+              "llm_ms": 6961.960875021759,
+              "calls": [
+                {
+                  "agent": "research",
+                  "provider": "cloudflare",
+                  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+                  "ms": 2141.61,
+                  "input_tokens": 2556,
+                  "output_tokens": 812,
+                  "estimated_usd": 0.0,
+                  "account_tier": "free",
+                  "usage_available": true,
+                  "succeeded": true,
+                  "cost_basis": "operator-confirmed free plan, no paid fallback"
+                },
+                {
+                  "agent": "summary",
+                  "provider": "cloudflare",
+                  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+                  "ms": 2648.79,
+                  "input_tokens": 4346,
+                  "output_tokens": 784,
+                  "estimated_usd": 0.0,
+                  "account_tier": "free",
+                  "usage_available": true,
+                  "succeeded": true,
+                  "cost_basis": "operator-confirmed free plan, no paid fallback"
+                },
+                {
+                  "agent": "synthesis",
+                  "provider": "nvidia",
+                  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                  "ms": 2171.57,
+                  "input_tokens": 2516,
+                  "output_tokens": 152,
+                  "estimated_usd": 0.0,
+                  "account_tier": "free",
+                  "usage_available": true,
+                  "succeeded": true,
+                  "cost_basis": "operator-confirmed free plan, no paid fallback"
+                }
+              ],
+              "ttft_ms": 16677.61,
+              "quota_wait_ms": 0.0,
+              "total_ms": 18455.22,
+              "estimated_generation_usd": 0.0,
+              "generation_cost_complete": true
+            },
+            "failures": [],
+            "retrieved_ids": [
+              "tutorial__whatnow.rst:0002",
+              "tutorial__venv.rst:0009",
+              "tutorial__venv.rst:0012",
+              "tutorial__controlflow.rst:0063",
+              "library__venv.rst:0008",
+              "tutorial__venv.rst:0007"
+            ],
+            "agents": [
+              "research",
+              "summary"
+            ],
+            "request_id": "c93f5371-0448-4c41-bb00-11c99fe7777a"
+          }
+        }
+      ]
+    }
+  ]
+}

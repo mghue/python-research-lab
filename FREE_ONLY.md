@@ -1,0 +1,11 @@
+# No out-of-pocket configuration
+
+Generation uses two independent providers, Cloudflare Workers AI Free and NVIDIA's hosted Free Endpoint. Local ONNX embeddings, Chroma, LangGraph, FastAPI and the frontend require no paid hosted service. No Gemini, Groq or Tavily credential is required. Vertex website search and cloud hosting consume the supplied education credit.
+
+Follow docs/account-setup.md. Verify actual account access, limits and expiry; leave all defaults blocked until confirmed. Set the two ACCOUNT_TIER fields to free only on free accounts without paid overage. Fixed endpoints and exact model allowlists prevent arbitrary paid configuration; there is no retry/fallback to another provider on failure. Environment declarations do not independently verify billing. Do not upgrade or add a payment method to overcome quota exhaustion.
+
+The course project's $50 balance was supplied on 2026-10-15 and expires 2027-08-24. Recheck immediately before provisioning/deployment, retain a planned $10 reserve and monitor consumption through grading. Deployment requires today's declaration. Search rechecks project, declared balance/expiry and a maximum seven-day balance age. Refresh declarations/redeploy as needed; stale search fails visibly. These controls do not hard-cap cumulative charges. No personal billing workaround is authorized.
+
+Vertex website search uses basic externally updated website indexing with Enterprise search features; Advanced website indexing and generative answers remain disabled. Search is not an additional free API promise. Its costs join Cloud Run, builds, registry and secrets in the course-credit budget. Course-project website search, build/storage resources, dedicated runtime identity, secrets and Cloud Run are now created. Generation uses the confirmed free accounts; search/hosting can consume the supplied credit. No paid generation service was enabled.
+
+Both generation accounts, actual Vertex website search, the shared MCP tool from two agents, and public Cloud Run now pass live checks. The full RAGAS comparison is still running; automated scores need manual citation and answer review. Full-credit eligibility depends on successfully demonstrating all graded behavior; no grade or live quality result is guaranteed.

@@ -1,0 +1,300 @@
+{
+  "recorded_utc": "2026-10-15T21:33:24.224353+00:00",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "documents": 40,
+  "chunks": 2803,
+  "k": 6,
+  "expected_source_hit_at_k": 0.9166666666666666,
+  "local_warm_mean_retrieval_ms": 16.256363636363638,
+  "rows": [
+    {
+      "id": "q01",
+      "question": "How do try, except, else, and finally interact in Python?",
+      "expected_source": "tutorial__errors.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "tutorial__errors.rst:0014",
+        "tutorial__errors.rst:0025",
+        "tutorial__errors.rst:0013",
+        "tutorial__errors.rst:0023",
+        "tutorial__controlflow.rst:0034",
+        "tutorial__errors.rst:0008"
+      ],
+      "retrieved_sources": [
+        "tutorial__errors.rst",
+        "tutorial__errors.rst",
+        "tutorial__errors.rst",
+        "tutorial__errors.rst",
+        "tutorial__controlflow.rst",
+        "tutorial__errors.rst"
+      ],
+      "retrieval_ms": 124.42,
+      "phase": "first"
+    },
+    {
+      "id": "q02",
+      "question": "What happens when a non-cancellation exception occurs inside an asyncio.TaskGroup?",
+      "expected_source": "library__asyncio-task.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "library__asyncio-task.rst:0020",
+        "library__asyncio-task.rst:0016",
+        "library__asyncio-task.rst:0013",
+        "library__asyncio-task.rst:0019",
+        "library__asyncio-task.rst:0017",
+        "library__asyncio-task.rst:0071"
+      ],
+      "retrieved_sources": [
+        "library__asyncio-task.rst",
+        "library__asyncio-task.rst",
+        "library__asyncio-task.rst",
+        "library__asyncio-task.rst",
+        "library__asyncio-task.rst",
+        "library__asyncio-task.rst"
+      ],
+      "retrieval_ms": 17.3,
+      "phase": "warm"
+    },
+    {
+      "id": "q03",
+      "question": "How should I bind external values in a sqlite3 query?",
+      "expected_source": "library__sqlite3.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "library__sqlite3.rst:0086",
+        "library__sqlite3.rst:0063",
+        "library__sqlite3.rst:0115",
+        "library__sqlite3.rst:0012",
+        "library__sqlite3.rst:0133",
+        "library__sqlite3.rst:0135"
+      ],
+      "retrieved_sources": [
+        "library__sqlite3.rst",
+        "library__sqlite3.rst",
+        "library__sqlite3.rst",
+        "library__sqlite3.rst",
+        "library__sqlite3.rst",
+        "library__sqlite3.rst"
+      ],
+      "retrieval_ms": 17.42,
+      "phase": "warm"
+    },
+    {
+      "id": "q04",
+      "question": "Why does csv documentation recommend opening files with newline=\"\"?",
+      "expected_source": "library__csv.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "library__csv.rst:0037",
+        "library__csv.rst:0003",
+        "library__csv.rst:0004",
+        "library__csv.rst:0034",
+        "library__csv.rst:0035",
+        "library__csv.rst:0001"
+      ],
+      "retrieved_sources": [
+        "library__csv.rst",
+        "library__csv.rst",
+        "library__csv.rst",
+        "library__csv.rst",
+        "library__csv.rst",
+        "library__csv.rst"
+      ],
+      "retrieval_ms": 18.58,
+      "phase": "warm"
+    },
+    {
+      "id": "q05",
+      "question": "What does functools.lru_cache do, and which arguments can it cache?",
+      "expected_source": "library__functools.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "library__functools.rst:0001",
+        "library__functools.rst:0015",
+        "library__functools.rst:0010",
+        "library__collections.rst:0074",
+        "library__functools.rst:0009",
+        "library__functools.rst:0013"
+      ],
+      "retrieved_sources": [
+        "library__functools.rst",
+        "library__functools.rst",
+        "library__functools.rst",
+        "library__collections.rst",
+        "library__functools.rst",
+        "library__functools.rst"
+      ],
+      "retrieval_ms": 17.25,
+      "phase": "warm"
+    },
+    {
+      "id": "q06",
+      "question": "What is the purpose of a Python virtual environment?",
+      "expected_source": "tutorial__venv.rst",
+      "expected_source_in_top_k": false,
+      "retrieved_ids": [
+        "library__venv.rst:0029",
+        "library__venv.rst:0002",
+        "library__venv.rst:0006",
+        "library__venv.rst:0013",
+        "library__venv.rst:0004",
+        "library__venv.rst:0001"
+      ],
+      "retrieved_sources": [
+        "library__venv.rst",
+        "library__venv.rst",
+        "library__venv.rst",
+        "library__venv.rst",
+        "library__venv.rst",
+        "library__venv.rst"
+      ],
+      "retrieval_ms": 13.81,
+      "phase": "warm"
+    },
+    {
+      "id": "q07",
+      "question": "What does dataclasses.field(default_factory=list) solve?",
+      "expected_source": "library__dataclasses.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "library__dataclasses.rst:0050",
+        "library__dataclasses.rst:0023",
+        "library__dataclasses.rst:0019",
+        "library__dataclasses.rst:0052",
+        "library__typing.rst:0156",
+        "library__dataclasses.rst:0039"
+      ],
+      "retrieved_sources": [
+        "library__dataclasses.rst",
+        "library__dataclasses.rst",
+        "library__dataclasses.rst",
+        "library__dataclasses.rst",
+        "library__typing.rst",
+        "library__dataclasses.rst"
+      ],
+      "retrieval_ms": 18.63,
+      "phase": "warm"
+    },
+    {
+      "id": "q08",
+      "question": "How does a contextlib.contextmanager generator manage cleanup?",
+      "expected_source": "library__contextlib.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "library__contextlib.rst:0052",
+        "library__contextlib.rst:0048",
+        "library__contextlib.rst:0007",
+        "library__contextlib.rst:0000",
+        "library__contextlib.rst:0047",
+        "library__contextlib.rst:0029"
+      ],
+      "retrieved_sources": [
+        "library__contextlib.rst",
+        "library__contextlib.rst",
+        "library__contextlib.rst",
+        "library__contextlib.rst",
+        "library__contextlib.rst",
+        "library__contextlib.rst"
+      ],
+      "retrieval_ms": 15.91,
+      "phase": "warm"
+    },
+    {
+      "id": "q09",
+      "question": "What do json.dumps and json.loads return?",
+      "expected_source": "library__json.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "tutorial__inputoutput.rst:0028",
+        "library__json.rst:0021",
+        "tutorial__inputoutput.rst:0029",
+        "library__json.rst:0018",
+        "library__json.rst:0004",
+        "tutorial__inputoutput.rst:0027"
+      ],
+      "retrieved_sources": [
+        "tutorial__inputoutput.rst",
+        "library__json.rst",
+        "tutorial__inputoutput.rst",
+        "library__json.rst",
+        "library__json.rst",
+        "tutorial__inputoutput.rst"
+      ],
+      "retrieval_ms": 15.59,
+      "phase": "warm"
+    },
+    {
+      "id": "q10",
+      "question": "Compare Python threading and multiprocessing for CPU-bound work in the standard GIL build.",
+      "expected_source": "library__threading.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "library__threading.rst:0002",
+        "library__concurrent.futures.rst:0011",
+        "tutorial__stdlib2.rst:0010",
+        "library__asyncio-task.rst:0054",
+        "library__multiprocessing.rst:0139",
+        "library__multiprocessing.rst:0022"
+      ],
+      "retrieved_sources": [
+        "library__threading.rst",
+        "library__concurrent.futures.rst",
+        "tutorial__stdlib2.rst",
+        "library__asyncio-task.rst",
+        "library__multiprocessing.rst",
+        "library__multiprocessing.rst"
+      ],
+      "retrieval_ms": 17.11,
+      "phase": "warm"
+    },
+    {
+      "id": "q11",
+      "question": "Write Python code using sqlite3 parameter placeholders for a name lookup.",
+      "expected_source": "library__sqlite3.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "library__sqlite3.rst:0115",
+        "library__sqlite3.rst:0086",
+        "library__sqlite3.rst:0083",
+        "library__sqlite3.rst:0137",
+        "library__sqlite3.rst:0135",
+        "library__sqlite3.rst:0000"
+      ],
+      "retrieved_sources": [
+        "library__sqlite3.rst",
+        "library__sqlite3.rst",
+        "library__sqlite3.rst",
+        "library__sqlite3.rst",
+        "library__sqlite3.rst",
+        "library__sqlite3.rst"
+      ],
+      "retrieval_ms": 14.15,
+      "phase": "warm"
+    },
+    {
+      "id": "q12",
+      "question": "Summarize how Python generators preserve state between iterations.",
+      "expected_source": "tutorial__classes.rst",
+      "expected_source_in_top_k": true,
+      "retrieved_ids": [
+        "tutorial__classes.rst:0061",
+        "tutorial__classes.rst:0059",
+        "tutorial__classes.rst:0060",
+        "library__itertools.rst:0050",
+        "library__ast.rst:0046",
+        "library__itertools.rst:0000"
+      ],
+      "retrieved_sources": [
+        "tutorial__classes.rst",
+        "tutorial__classes.rst",
+        "tutorial__classes.rst",
+        "library__itertools.rst",
+        "library__ast.rst",
+        "library__itertools.rst"
+      ],
+      "retrieval_ms": 13.07,
+      "phase": "warm"
+    }
+  ],
+  "limitations": "Source-ID smoke metric only; not semantic precision/recall, answer quality, live generation, RAGAS or Cloud Run latency."
+}
